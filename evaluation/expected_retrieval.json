@@ -1,0 +1,10 @@
+{
+  "description": "Authored scenario expectations; never supplied to retrieval scoring.",
+  "cases": [
+    {"product_id": "B01", "top_episode": "E03", "allowed_episodes": ["E01", "E03", "E07", "E09"], "expected_action": "discount", "cross_product_match_required": true},
+    {"product_id": "A01", "top_episode": "E06", "allowed_episodes": ["E02", "E06", "E14"], "expected_action": "advertise", "cross_product_match_required": true},
+    {"product_id": "F01", "top_episode": "E08", "allowed_episodes": ["E04", "E08", "E11", "E15"], "expected_action": "increase_price", "cross_product_match_required": true},
+    {"product_id": "B03", "top_episode": "E05", "allowed_episodes": ["E05"], "expected_action": "keep_unchanged", "cross_product_match_required": false},
+    {"product_id": "A04", "status": "insufficient_evidence", "allowed_episodes": []}
+  ]
+}

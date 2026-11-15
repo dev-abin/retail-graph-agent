@@ -1,0 +1,568 @@
+{
+  "description": "Author-labeled synthetic gold facts for extraction evaluation; never an extraction fallback.",
+  "episodes": {
+    "E01": {
+      "episode_id": "E01",
+      "product_id": "B02",
+      "decision_date": "2026-09-01",
+      "situation": "Situation: I reviewed B02 today, 2026-09-01. Price was INR 180 and unit cost INR 120. We had 160 units available, all in a batch expiring on 2026-09-11. Over the last seven complete days we sold 21 units from 560 page visits and 21 purchases. The preceding seven days also sold 21 units. There was no replenishment information recorded.",
+      "snapshot": {
+        "unit_price": 180.0,
+        "unit_cost": 120.0,
+        "available_quantity": 160,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 560,
+        "last_7d_purchases": 21,
+        "expiring_batch_quantity": 160,
+        "batch_expiry_date": "2026-09-11",
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "discount",
+      "parameters": {
+        "discount_pct": 8.0,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Apply an 8% discount for 7 days.",
+      "recorded_reasoning": "Reasoning: At three units a day, we cannot clear 160 units in ten days. A short discount may reduce waste while retaining a reasonable margin.",
+      "outcome": {
+        "recorded_date": "2026-09-08",
+        "window_start": "2026-09-01",
+        "window_end": "2026-09-07",
+        "units_sold": 42,
+        "page_visits": 700,
+        "source_passage": "Follow-up recorded 2026-09-08: From 2026-09-01 through 2026-09-07, 42 units sold from 700 page visits. Sales were higher than the preceding week, but this was not a controlled experiment and full clearance is not assured."
+      }
+    },
+    "E02": {
+      "episode_id": "E02",
+      "product_id": "A02",
+      "decision_date": "2026-09-03",
+      "situation": "Situation: On 2026-09-03 I checked A02. Its price was INR 8000, cost INR 5700 and available stock 90 units. In the previous seven complete days there were 168 page visits, 21 purchases and 21 units sold. The seven days before that also sold 21 units. This appliance had no expiry date. No replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 8000.0,
+        "unit_cost": 5700.0,
+        "available_quantity": 90,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 168,
+        "last_7d_purchases": 21,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "advertise",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": 1200.0,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": "sponsored_listing"
+      },
+      "action_source_passage": "Decision: Advertise using a sponsored listing, budget INR 1200, for 7 days.",
+      "recorded_reasoning": "Reasoning: Only 24 visits a day, yet visitors purchase at a healthy rate. There is enough stock to try a limited traffic campaign.",
+      "outcome": {
+        "recorded_date": "2026-09-10",
+        "window_start": "2026-09-03",
+        "window_end": "2026-09-09",
+        "units_sold": 42,
+        "page_visits": 336,
+        "source_passage": "Follow-up recorded 2026-09-10: During 2026-09-03 through 2026-09-09, we recorded 336 page visits and 42 units sold. The campaign coincided with increased traffic; its causal effect and net profitability were not established."
+      }
+    },
+    "E03": {
+      "episode_id": "E03",
+      "product_id": "B01",
+      "decision_date": "2026-09-05",
+      "situation": "Situation: On 2026-09-05, B01 was priced at INR 210 with unit cost INR 145. Available stock was 180 units, all in a batch expiring on 2026-09-17. The latest seven complete days produced 28 units sold, 700 page visits and 28 purchases; the preceding seven days produced 28 units sold. No replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 210.0,
+        "unit_cost": 145.0,
+        "available_quantity": 180,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 700,
+        "last_7d_purchases": 28,
+        "expiring_batch_quantity": 180,
+        "batch_expiry_date": "2026-09-17",
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "discount",
+      "parameters": {
+        "discount_pct": 8.0,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Give an 8% discount for 7 days.",
+      "recorded_reasoning": "Reasoning: Four sales per day will leave substantial stock when this batch expires in twelve days. Try a modest reduction, keeping the discounted selling price above cost with margin headroom.",
+      "outcome": {
+        "recorded_date": "2026-09-12",
+        "window_start": "2026-09-05",
+        "window_end": "2026-09-11",
+        "units_sold": 63,
+        "page_visits": 770,
+        "source_passage": "Follow-up recorded 2026-09-12: From 2026-09-05 through 2026-09-11, 63 units sold and 770 page visits were recorded. Stock remained at risk of expiry. The higher sales are an observation, not proof of a discount effect."
+      }
+    },
+    "E04": {
+      "episode_id": "E04",
+      "product_id": "F02",
+      "decision_date": "2026-09-07",
+      "situation": "Situation: F02 had 25 units available on 2026-09-07, at price INR 2200 and cost INR 1500. The last seven complete days sold 56 units from 1120 page visits and 56 purchases, compared with 28 units sold in the preceding seven days. The replenishment was delayed, expected on 2026-09-28. No expiry applies to this appliance.",
+      "snapshot": {
+        "unit_price": 2200.0,
+        "unit_cost": 1500.0,
+        "available_quantity": 25,
+        "last_7d_units_sold": 56,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 1120,
+        "last_7d_purchases": 56,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": "2026-09-28",
+        "replenishment_status": "delayed"
+      },
+      "action": "increase_price",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": 3.0,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Increase the price by 3% for 7 days.",
+      "recorded_reasoning": "Reasoning: Demand doubled, stock covers just over three days, and the delayed delivery is three weeks away. A small temporary price increase is preferable to an aggressive change while monitoring stock.",
+      "outcome": {
+        "recorded_date": "2026-09-14",
+        "window_start": "2026-09-07",
+        "window_end": "2026-09-13",
+        "units_sold": 21,
+        "page_visits": 1050,
+        "source_passage": "Follow-up recorded 2026-09-14: During 2026-09-07 through 2026-09-13, 21 units sold from 1050 page visits. Four units remained. Scarcity and other factors may explain the lower sales; price causality was not established."
+      }
+    },
+    "E05": {
+      "episode_id": "E05",
+      "product_id": "B03",
+      "decision_date": "2026-09-09",
+      "situation": "Situation: On 2026-09-09, B03 had 35 units available in a batch expiring on 2026-09-19. Price was INR 250 and cost INR 170. The last seven complete days had 49 units sold, 840 visits and 49 purchases; the preceding seven days also sold 49 units. No replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 250.0,
+        "unit_cost": 170.0,
+        "available_quantity": 35,
+        "last_7d_units_sold": 49,
+        "previous_7d_units_sold": 49,
+        "last_7d_page_visits": 840,
+        "last_7d_purchases": 49,
+        "expiring_batch_quantity": 35,
+        "batch_expiry_date": "2026-09-19",
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "keep_unchanged",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": null,
+        "review_after_days": 3,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Keep the current strategy unchanged and review after 3 days.",
+      "recorded_reasoning": "Reasoning: Expiry alone is not a reason to discount. At seven sales a day, the 35 units should clear in five days, before the ten days remaining to expiry.",
+      "outcome": {
+        "recorded_date": "2026-09-16",
+        "window_start": "2026-09-09",
+        "window_end": "2026-09-15",
+        "units_sold": 35,
+        "page_visits": 840,
+        "source_passage": "Follow-up recorded 2026-09-16: Between 2026-09-09 and 2026-09-15, 35 units sold from 840 page visits. Stock sold out in the first five days without a discount; none remained to sell on the final two days."
+      }
+    },
+    "E06": {
+      "episode_id": "E06",
+      "product_id": "A01",
+      "decision_date": "2026-09-11",
+      "situation": "Situation: I reviewed A01 on 2026-09-11. Its price was INR 6200, unit cost INR 4500 and available quantity 100 units. The latest seven complete days had 140 visits, 14 purchases and 14 units sold. The preceding seven days also sold 14 units. No expiry applies and no replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 6200.0,
+        "unit_cost": 4500.0,
+        "available_quantity": 100,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 140,
+        "last_7d_purchases": 14,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "advertise",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": 1500.0,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": "sponsored_listing"
+      },
+      "action_source_passage": "Decision: Run a sponsored listing with an INR 1500 advertising budget for 7 days.",
+      "recorded_reasoning": "Reasoning: Conversion is ten percent, but the product sees only twenty visits a day. The evidence points to limited attention, with stock available for a controlled campaign.",
+      "outcome": {
+        "recorded_date": "2026-09-18",
+        "window_start": "2026-09-11",
+        "window_end": "2026-09-17",
+        "units_sold": 28,
+        "page_visits": 280,
+        "source_passage": "Follow-up recorded 2026-09-18: From 2026-09-11 through 2026-09-17 we counted 280 page visits and 28 units sold. Both increased during the campaign; this does not establish causality or advertising return on investment."
+      }
+    },
+    "E07": {
+      "episode_id": "E07",
+      "product_id": "B04",
+      "decision_date": "2026-09-13",
+      "situation": "Situation: B04 had price INR 850, cost INR 600 and 150 units available on 2026-09-13. All 150 units were in a batch expiring on 2026-09-27. Over the last seven complete days, 14 units sold from 490 page visits and 14 purchases. The preceding seven days sold 14 units. No replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 850.0,
+        "unit_cost": 600.0,
+        "available_quantity": 150,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 490,
+        "last_7d_purchases": 14,
+        "expiring_batch_quantity": 150,
+        "batch_expiry_date": "2026-09-27",
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "discount",
+      "parameters": {
+        "discount_pct": 5.0,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Offer a 5% discount for 7 days.",
+      "recorded_reasoning": "Reasoning: Two units a day will not clear this batch in fourteen days. Start with a modest discount while monitoring the remaining quantity and margin.",
+      "outcome": {
+        "recorded_date": "2026-09-20",
+        "window_start": "2026-09-13",
+        "window_end": "2026-09-19",
+        "units_sold": 35,
+        "page_visits": 560,
+        "source_passage": "Follow-up recorded 2026-09-20: From 2026-09-13 through 2026-09-19, 35 units sold from 560 page visits. Stock remained above the likely clearance rate. The observation cannot establish the effect of the discount alone."
+      }
+    },
+    "E08": {
+      "episode_id": "E08",
+      "product_id": "F01",
+      "decision_date": "2026-09-15",
+      "situation": "Situation: On 2026-09-15, F01 was priced at INR 1800, cost INR 1200, with 25 units available. The last seven complete days sold 70 units from 1400 visits and 70 purchases; the previous seven days sold 28 units. Replenishment was delayed until 2026-10-06. No expiry applies.",
+      "snapshot": {
+        "unit_price": 1800.0,
+        "unit_cost": 1200.0,
+        "available_quantity": 25,
+        "last_7d_units_sold": 70,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 1400,
+        "last_7d_purchases": 70,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": "2026-10-06",
+        "replenishment_status": "delayed"
+      },
+      "action": "increase_price",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": 3.0,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Apply a 3% price increase for 7 days.",
+      "recorded_reasoning": "Reasoning: Sales rose from four to ten a day, stock covers two and a half days, and the delayed delivery is twenty-one days away. Use a small temporary increase and monitor the scarce stock.",
+      "outcome": {
+        "recorded_date": "2026-09-22",
+        "window_start": "2026-09-15",
+        "window_end": "2026-09-21",
+        "units_sold": 21,
+        "page_visits": 1050,
+        "source_passage": "Follow-up recorded 2026-09-22: For 2026-09-15 through 2026-09-21, 21 units sold from 1050 page visits, leaving four units. The lower sales could reflect stock scarcity or demand changes; a causal price effect was not established."
+      }
+    },
+    "E09": {
+      "episode_id": "E09",
+      "product_id": "B03",
+      "decision_date": "2026-09-17",
+      "situation": "Situation: B03 was reviewed on 2026-09-17 at INR 250 price and INR 170 cost. There were 120 units available, all expiring on 2026-09-26. The last seven complete days had 14 units sold, 490 visits and 14 purchases. The preceding seven days sold 21 units. No replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 250.0,
+        "unit_cost": 170.0,
+        "available_quantity": 120,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 490,
+        "last_7d_purchases": 14,
+        "expiring_batch_quantity": 120,
+        "batch_expiry_date": "2026-09-26",
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "discount",
+      "parameters": {
+        "discount_pct": 8.0,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Apply an 8% discount for 7 days.",
+      "recorded_reasoning": "Reasoning: Sales slowed to two a day and nine days remain to expiry. Unlike a fast-clearing batch, this quantity requires intervention; the reduction leaves margin above cost.",
+      "outcome": {
+        "recorded_date": "2026-09-24",
+        "window_start": "2026-09-17",
+        "window_end": "2026-09-23",
+        "units_sold": 42,
+        "page_visits": 630,
+        "source_passage": "Follow-up recorded 2026-09-24: Between 2026-09-17 and 2026-09-23, 42 units sold from 630 page visits. Many units remained close to expiry. This was an observed association rather than a controlled measurement of discount impact."
+      }
+    },
+    "E10": {
+      "episode_id": "E10",
+      "product_id": "A03",
+      "decision_date": "2026-09-19",
+      "situation": "Situation: On 2026-09-19, A03 had 40 available units, price INR 4500 and cost INR 3400. The last seven complete days had 105 visits, only 2 purchases and 2 units sold. The preceding seven days also sold 2 units. No expiry applies and no replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 4500.0,
+        "unit_cost": 3400.0,
+        "available_quantity": 40,
+        "last_7d_units_sold": 2,
+        "previous_7d_units_sold": 2,
+        "last_7d_page_visits": 105,
+        "last_7d_purchases": 2,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "keep_unchanged",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": null,
+        "review_after_days": 7,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Keep the current strategy unchanged and review after 7 days.",
+      "recorded_reasoning": "Reasoning: Traffic is low but conversion is also poor, and the purchase sample is small. That does not support the healthy-conversion advertising pattern. Investigate the listing before committing an advertising budget.",
+      "outcome": {
+        "recorded_date": "2026-09-26",
+        "window_start": "2026-09-19",
+        "window_end": "2026-09-25",
+        "units_sold": 2,
+        "page_visits": 105,
+        "source_passage": "Follow-up recorded 2026-09-26: During 2026-09-19 through 2026-09-25, 105 page visits and 2 units sold were recorded. Performance remained weak; no advertising action had been taken."
+      }
+    },
+    "E11": {
+      "episode_id": "E11",
+      "product_id": "F03",
+      "decision_date": "2026-09-21",
+      "situation": "Situation: F03 had 20 units available on 2026-09-21, price INR 2400 and unit cost INR 1700. The latest seven complete days sold 42 units from 840 visits and 42 purchases, compared with 21 units sold in the preceding seven days. Replenishment was delayed and expected on 2026-10-09. This appliance has no expiry.",
+      "snapshot": {
+        "unit_price": 2400.0,
+        "unit_cost": 1700.0,
+        "available_quantity": 20,
+        "last_7d_units_sold": 42,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 840,
+        "last_7d_purchases": 42,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": "2026-10-09",
+        "replenishment_status": "delayed"
+      },
+      "action": "increase_price",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": 2.0,
+        "budget_inr": null,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Increase price by 2% for 7 days.",
+      "recorded_reasoning": "Reasoning: Demand doubled while stock covers about three days and delivery is eighteen days away. Make a small temporary adjustment while monitoring availability.",
+      "outcome": {
+        "recorded_date": "2026-09-28",
+        "window_start": "2026-09-21",
+        "window_end": "2026-09-27",
+        "units_sold": 14,
+        "page_visits": 770,
+        "source_passage": "Follow-up recorded 2026-09-28: From 2026-09-21 through 2026-09-27, 14 units sold from 770 page visits, leaving six units. The observation does not separate pricing effects from scarcity or other demand changes."
+      }
+    },
+    "E12": {
+      "episode_id": "E12",
+      "product_id": "A02",
+      "decision_date": "2026-09-23",
+      "situation": "Situation: A02 was reviewed on 2026-09-23 at price INR 8000, cost INR 5700 and 60 available units. Over the last seven complete days there were 840 visits, 28 purchases and 28 units sold. The preceding seven days also sold 28 units. No expiry applies and no replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 8000.0,
+        "unit_cost": 5700.0,
+        "available_quantity": 60,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 840,
+        "last_7d_purchases": 28,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "keep_unchanged",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": null,
+        "review_after_days": 7,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Keep the strategy unchanged and review after 7 days.",
+      "recorded_reasoning": "Reasoning: Sales are stable, traffic is not unusually low and stock is adequate for the near term. There is no clear evidence supporting a campaign or price adjustment.",
+      "outcome": {
+        "recorded_date": "2026-09-30",
+        "window_start": "2026-09-23",
+        "window_end": "2026-09-29",
+        "units_sold": 28,
+        "page_visits": 840,
+        "source_passage": "Follow-up recorded 2026-09-30: Between 2026-09-23 and 2026-09-29, we recorded 840 visits and 28 units sold. Sales stayed at the baseline rate."
+      }
+    },
+    "E13": {
+      "episode_id": "E13",
+      "product_id": "F04",
+      "decision_date": "2026-09-25",
+      "situation": "Situation: On 2026-09-25, F04 had price INR 1200, cost INR 800 and 60 available units. In the last seven complete days, 21 units sold from 490 visits and 21 purchases. The preceding seven days sold 21 units. Replenishment was confirmed for 2026-10-02. No expiry applies.",
+      "snapshot": {
+        "unit_price": 1200.0,
+        "unit_cost": 800.0,
+        "available_quantity": 60,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 490,
+        "last_7d_purchases": 21,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": "2026-10-02",
+        "replenishment_status": "confirmed"
+      },
+      "action": "keep_unchanged",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": null,
+        "duration_days": null,
+        "review_after_days": 7,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Keep the current strategy unchanged and review after 7 days.",
+      "recorded_reasoning": "Reasoning: Demand is stable and the available stock covers twenty days, with a confirmed delivery in seven days. There is no demonstrated shortage requiring a price change.",
+      "outcome": null
+    },
+    "E14": {
+      "episode_id": "E14",
+      "product_id": "A01",
+      "decision_date": "2026-09-27",
+      "situation": "Situation: On 2026-09-27, A01 had 80 available units, price INR 6500 and cost INR 4800. The last seven complete days produced 175 visits, 21 purchases and 21 units sold. The preceding seven days also sold 21 units. No expiry applies and no replenishment information was recorded.",
+      "snapshot": {
+        "unit_price": 6500.0,
+        "unit_cost": 4800.0,
+        "available_quantity": 80,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 175,
+        "last_7d_purchases": 21,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": null,
+        "replenishment_status": null
+      },
+      "action": "advertise",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": null,
+        "budget_inr": 1000.0,
+        "duration_days": 7,
+        "review_after_days": null,
+        "channel": "sponsored_listing"
+      },
+      "action_source_passage": "Decision: Advertise through a sponsored listing with an INR 1000 budget for 7 days.",
+      "recorded_reasoning": "Reasoning: Twenty-five visits a day is low traffic, but twelve percent of visits result in purchases. Try a small campaign with the stock on hand.",
+      "outcome": {
+        "recorded_date": "2026-10-04",
+        "window_start": "2026-09-27",
+        "window_end": "2026-10-03",
+        "units_sold": 35,
+        "page_visits": 350,
+        "source_passage": "Follow-up recorded 2026-10-04: From 2026-09-27 through 2026-10-03, 350 page visits and 35 units sold were recorded. More traffic coincided with more sales, but causality and net profitability were not established."
+      }
+    },
+    "E15": {
+      "episode_id": "E15",
+      "product_id": "F01",
+      "decision_date": "2026-09-29",
+      "situation": "Situation: F01 had 30 units available on 2026-09-29, price INR 1750 and unit cost INR 1180. The latest seven complete days had 63 units sold, 1260 visits and 63 purchases. The preceding seven days sold 35 units. Replenishment was delayed until 2026-10-19. No expiry applies.",
+      "snapshot": {
+        "unit_price": 1750.0,
+        "unit_cost": 1180.0,
+        "available_quantity": 30,
+        "last_7d_units_sold": 63,
+        "previous_7d_units_sold": 35,
+        "last_7d_page_visits": 1260,
+        "last_7d_purchases": 63,
+        "expiring_batch_quantity": null,
+        "batch_expiry_date": null,
+        "replenishment_expected_date": "2026-10-19",
+        "replenishment_status": "delayed"
+      },
+      "action": "increase_price",
+      "parameters": {
+        "discount_pct": null,
+        "increase_pct": 4.0,
+        "budget_inr": null,
+        "duration_days": 5,
+        "review_after_days": null,
+        "channel": null
+      },
+      "action_source_passage": "Decision: Increase the price by 4% for 5 days.",
+      "recorded_reasoning": "Reasoning: Demand rose from five to nine units a day, stock covers just over three days and delivery is twenty days away. Use a short, modest increase and review again when the five days end.",
+      "outcome": {
+        "recorded_date": "2026-10-04",
+        "window_start": "2026-09-29",
+        "window_end": "2026-10-03",
+        "units_sold": 20,
+        "page_visits": 750,
+        "source_passage": "Follow-up recorded 2026-10-04: From 2026-09-29 through 2026-10-03, 20 units sold from 750 visits, leaving ten units. Lower sales cannot be attributed to the price increase alone."
+      }
+    }
+  }
+}

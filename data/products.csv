@@ -1,0 +1,13 @@
+product_id,name,category_id,brand,price,cost,currency,snapshot_date,is_synthetic,source_id
+B01,AA Alkaline 4 Pack,BAT,VoltNest,200,140,INR,2026-11-09,True,synthetic_retail_fixture_v1
+B02,AAA Alkaline 4 Pack,BAT,VoltNest,180,120,INR,2026-11-09,True,synthetic_retail_fixture_v1
+B03,9V Alkaline 2 Pack,BAT,CellHarbor,250,170,INR,2026-11-09,True,synthetic_retail_fixture_v1
+B04,Rechargeable AA Starter Kit,BAT,CellHarbor,900,620,INR,2026-11-09,True,synthetic_retail_fixture_v1
+A01,Air Fryer 4L,AIR,CrispNest,6500,4800,INR,2026-11-09,True,synthetic_retail_fixture_v1
+A02,Air Fryer 5L,AIR,CrispNest,8000,5700,INR,2026-11-09,True,synthetic_retail_fixture_v1
+A03,Compact Air Fryer 2L,AIR,HeatHarbor,4500,3400,INR,2026-11-09,True,synthetic_retail_fixture_v1
+A04,Smart Air Fryer 6L,AIR,HeatHarbor,10000,7600,INR,2026-11-09,True,synthetic_retail_fixture_v1
+F01,Table Fan 400mm,FAN,BreezeNest,1800,1200,INR,2026-11-09,True,synthetic_retail_fixture_v1
+F02,Ceiling Fan 1200mm,FAN,BreezeNest,2200,1500,INR,2026-11-09,True,synthetic_retail_fixture_v1
+F03,Pedestal Fan 400mm,FAN,WindHarbor,2400,1700,INR,2026-11-09,True,synthetic_retail_fixture_v1
+F04,Desk Fan 200mm,FAN,WindHarbor,1200,800,INR,2026-11-09,True,synthetic_retail_fixture_v1

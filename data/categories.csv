@@ -1,0 +1,4 @@
+category_id,name,is_synthetic,source_id
+BAT,Batteries,True,synthetic_retail_fixture_v1
+AIR,Air fryers,True,synthetic_retail_fixture_v1
+FAN,Fans,True,synthetic_retail_fixture_v1

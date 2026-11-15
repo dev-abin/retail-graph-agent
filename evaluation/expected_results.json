@@ -1,0 +1,172 @@
+{
+  "as_of_date": "2026-11-09",
+  "window_start": "2026-11-02",
+  "window_end": "2026-11-08",
+  "metrics_by_product": {
+    "B01": {
+      "last_7d_units_sold": 28,
+      "previous_7d_units_sold": 28,
+      "average_daily_units_sold": 4.0,
+      "available_quantity": 220,
+      "stock_days_of_cover": 55.0,
+      "last_7d_page_visits": 707,
+      "last_7d_purchases": 28,
+      "conversion_pct": 3.9604,
+      "sales_growth_pct": 0.0
+    },
+    "B02": {
+      "last_7d_units_sold": 35,
+      "previous_7d_units_sold": 35,
+      "average_daily_units_sold": 5.0,
+      "available_quantity": 90,
+      "stock_days_of_cover": 18.0,
+      "last_7d_page_visits": 695,
+      "last_7d_purchases": 35,
+      "conversion_pct": 5.036,
+      "sales_growth_pct": 0.0
+    },
+    "B03": {
+      "last_7d_units_sold": 49,
+      "previous_7d_units_sold": 49,
+      "average_daily_units_sold": 7.0,
+      "available_quantity": 35,
+      "stock_days_of_cover": 5.0,
+      "last_7d_page_visits": 865,
+      "last_7d_purchases": 49,
+      "conversion_pct": 5.6647,
+      "sales_growth_pct": 0.0
+    },
+    "B04": {
+      "last_7d_units_sold": 7,
+      "previous_7d_units_sold": 7,
+      "average_daily_units_sold": 1.0,
+      "available_quantity": 300,
+      "stock_days_of_cover": 300.0,
+      "last_7d_page_visits": 525,
+      "last_7d_purchases": 7,
+      "conversion_pct": 1.3333,
+      "sales_growth_pct": 0.0
+    },
+    "A01": {
+      "last_7d_units_sold": 14,
+      "previous_7d_units_sold": 14,
+      "average_daily_units_sold": 2.0,
+      "available_quantity": 100,
+      "stock_days_of_cover": 50.0,
+      "last_7d_page_visits": 140,
+      "last_7d_purchases": 14,
+      "conversion_pct": 10.0,
+      "sales_growth_pct": 0.0
+    },
+    "A02": {
+      "last_7d_units_sold": 28,
+      "previous_7d_units_sold": 28,
+      "average_daily_units_sold": 4.0,
+      "available_quantity": 60,
+      "stock_days_of_cover": 15.0,
+      "last_7d_page_visits": 845,
+      "last_7d_purchases": 28,
+      "conversion_pct": 3.3136,
+      "sales_growth_pct": 0.0
+    },
+    "A03": {
+      "last_7d_units_sold": 2,
+      "previous_7d_units_sold": 2,
+      "average_daily_units_sold": 0.2857,
+      "available_quantity": 40,
+      "stock_days_of_cover": 140.0,
+      "last_7d_page_visits": 105,
+      "last_7d_purchases": 2,
+      "conversion_pct": 1.9048,
+      "sales_growth_pct": 0.0
+    },
+    "A04": {
+      "last_7d_units_sold": 0,
+      "previous_7d_units_sold": 0,
+      "average_daily_units_sold": 0.0,
+      "available_quantity": 50,
+      "stock_days_of_cover": null,
+      "last_7d_page_visits": null,
+      "last_7d_purchases": null,
+      "conversion_pct": null,
+      "sales_growth_pct": null
+    },
+    "F01": {
+      "last_7d_units_sold": 70,
+      "previous_7d_units_sold": 28,
+      "average_daily_units_sold": 10.0,
+      "available_quantity": 25,
+      "stock_days_of_cover": 2.5,
+      "last_7d_page_visits": 1450,
+      "last_7d_purchases": 70,
+      "conversion_pct": 4.8276,
+      "sales_growth_pct": 150.0
+    },
+    "F02": {
+      "last_7d_units_sold": 28,
+      "previous_7d_units_sold": 28,
+      "average_daily_units_sold": 4.0,
+      "available_quantity": 120,
+      "stock_days_of_cover": 30.0,
+      "last_7d_page_visits": 664,
+      "last_7d_purchases": 28,
+      "conversion_pct": 4.2169,
+      "sales_growth_pct": 0.0
+    },
+    "F03": {
+      "last_7d_units_sold": 7,
+      "previous_7d_units_sold": 21,
+      "average_daily_units_sold": 1.0,
+      "available_quantity": 100,
+      "stock_days_of_cover": 100.0,
+      "last_7d_page_visits": 453,
+      "last_7d_purchases": 7,
+      "conversion_pct": 1.5453,
+      "sales_growth_pct": -66.6667
+    },
+    "F04": {
+      "last_7d_units_sold": 21,
+      "previous_7d_units_sold": 21,
+      "average_daily_units_sold": 3.0,
+      "available_quantity": 60,
+      "stock_days_of_cover": 20.0,
+      "last_7d_page_visits": 487,
+      "last_7d_purchases": 21,
+      "conversion_pct": 4.3121,
+      "sales_growth_pct": 0.0
+    }
+  },
+  "query_answers": {
+    "top_three_by_units_sold_last_7_days": [
+      {
+        "product_id": "F01",
+        "units_sold": 70
+      },
+      {
+        "product_id": "B03",
+        "units_sold": 49
+      },
+      {
+        "product_id": "B02",
+        "units_sold": 35
+      }
+    ],
+    "batches_expiring_within_14_days": [
+      "IB01",
+      "IB05"
+    ],
+    "high_inventory_and_slow_sales": [
+      "B01",
+      "B04",
+      "A01",
+      "F02",
+      "F03"
+    ],
+    "low_traffic_and_healthy_conversion": [
+      "A01"
+    ]
+  },
+  "warning": "Evaluation fixture only. Do not supply expected answers to graph ingestion or query calculations.",
+  "is_synthetic": true,
+  "source_id": "synthetic_retail_fixture_v1"
+}

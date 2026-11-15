@@ -1,0 +1,17 @@
+batch_id,product_id,warehouse_id,available_quantity,expiry_date,snapshot_date,is_synthetic,source_id
+IB01,B01,W01,180,2026-11-21,2026-11-09,True,synthetic_retail_fixture_v1
+IB02,B01,W02,40,2027-04-08,2026-11-09,True,synthetic_retail_fixture_v1
+IB03,B02,W01,70,2027-05-08,2026-11-09,True,synthetic_retail_fixture_v1
+IB04,B02,W02,20,2027-06-07,2026-11-09,True,synthetic_retail_fixture_v1
+IB05,B03,W01,35,2026-11-19,2026-11-09,True,synthetic_retail_fixture_v1
+IB06,B04,W02,300,2027-07-07,2026-11-09,True,synthetic_retail_fixture_v1
+IB07,A01,W01,100,,2026-11-09,True,synthetic_retail_fixture_v1
+IB08,A02,W01,55,,2026-11-09,True,synthetic_retail_fixture_v1
+IB09,A02,W02,5,,2026-11-09,True,synthetic_retail_fixture_v1
+IB10,A03,W02,40,,2026-11-09,True,synthetic_retail_fixture_v1
+IB11,A04,W01,50,,2026-11-09,True,synthetic_retail_fixture_v1
+IB12,F01,W01,25,,2026-11-09,True,synthetic_retail_fixture_v1
+IB13,F02,W01,95,,2026-11-09,True,synthetic_retail_fixture_v1
+IB14,F02,W02,25,,2026-11-09,True,synthetic_retail_fixture_v1
+IB15,F03,W02,100,,2026-11-09,True,synthetic_retail_fixture_v1
+IB16,F04,W01,60,,2026-11-09,True,synthetic_retail_fixture_v1

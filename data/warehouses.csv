@@ -1,0 +1,3 @@
+warehouse_id,name,location,is_synthetic,source_id
+W01,Central warehouse,Bengaluru,True,synthetic_retail_fixture_v1
+W02,Secondary warehouse,Chennai,True,synthetic_retail_fixture_v1

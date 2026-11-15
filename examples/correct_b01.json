@@ -1,0 +1,7 @@
+{
+  "decision": "correct",
+  "manager_id": "SYNTHETIC_MANAGER_01",
+  "reason": "A smaller three-day promotion is sufficient for this simulated review; reassess the remaining batch afterward.",
+  "action": "discount",
+  "parameters": {"discount_pct": 5, "duration_days": 3}
+}
