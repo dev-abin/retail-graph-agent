@@ -1,5 +1,5 @@
 {
-  "description": "Authored scenario expectations; never supplied to retrieval scoring.",
+  "description": "Past decisions that should be found for each product.",
   "cases": [
     {"product_id": "B01", "top_episode": "E03", "allowed_episodes": ["E01", "E03", "E07", "E09"], "expected_action": "discount", "cross_product_match_required": true},
     {"product_id": "A01", "top_episode": "E06", "allowed_episodes": ["E02", "E06", "E14"], "expected_action": "advertise", "cross_product_match_required": true},

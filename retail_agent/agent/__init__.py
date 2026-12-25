@@ -1,1 +1,1 @@
-"""Synthetic retail agent package."""
+"""The review workflow, its tools and its commands."""

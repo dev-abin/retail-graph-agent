@@ -74,7 +74,7 @@ def summary(state):
         if match["episode_id"] in decision["supporting_episode_ids"]:
             kind = match["source_type"].replace("_", " ")
             lines.append(
-                f"Based on:  {match['episode_id']}, {kind} on {match['decision_date']}: "
+                f"Based on:  {match['episode_id']} {kind}, {match['decision_date']}: "
                 f"{match['product_id']} {describe_action(match['action'], match['parameters'])}"
             )
     lines += [f"Note:      {text}" for text in result["validation"]["warnings"]]

@@ -1,4 +1,4 @@
-"""Generate the small, entirely fictional retail dataset."""
+"""Generate the sample retail data."""
 
 import argparse
 import csv
@@ -29,7 +29,7 @@ def build_data():
         stamped(warehouse_id="W01", name="Central warehouse", location="Bengaluru"),
         stamped(warehouse_id="W02", name="Secondary warehouse", location="Chennai"),
     ]
-    # All names, brands, prices and costs below are fictional; prices are INR.
+    # Made-up products. Prices and costs are in INR.
     specs = [
         ("B01", "AA Alkaline 4 Pack", "BAT", "VoltNest", 200, 140),
         ("B02", "AAA Alkaline 4 Pack", "BAT", "VoltNest", 180, 120),
@@ -210,7 +210,7 @@ def query_metrics(data):
 
 def expected_results(data):
     metrics = query_metrics(data)
-    # Independent fixture definitions; do not import graph query code here.
+    # Calculated without the graph code, so it can be used to check the graph.
     t = {
         "expiring_within_days": 14,
         "high_inventory_min_units": 100,
@@ -260,7 +260,6 @@ def expected_results(data):
                 and m["conversion_pct"] >= t["healthy_conversion_min_pct"]
             ],
         },
-        warning="Evaluation fixture only. Do not supply expected answers to graph ingestion or query calculations.",
     )
 
 

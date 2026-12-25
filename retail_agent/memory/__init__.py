@@ -1,1 +1,1 @@
-"""Synthetic retail memory package."""
+"""Extracts, stores and retrieves past decisions."""

@@ -1,4 +1,4 @@
-"""Compare live LLM extraction and scenario retrieval with independent gold labels."""
+"""Compare extracted notes and retrieved decisions with hand-written answers."""
 
 import argparse
 import json
@@ -14,7 +14,7 @@ def check_extraction(records, expected, graph):
     actual = {r["episode"]["episode_id"]: r for r in records}
     require(
         len(actual) == len(records) and set(actual) == set(expected),
-        "episode coverage differs from gold labels",
+        "extracted episodes differ from the expected list",
     )
     failures = []
     for eid, gold in expected.items():
@@ -47,13 +47,14 @@ def check_extraction(records, expected, graph):
                 if outcome[field] != gold_outcome[field]:
                     failures.append(f"{eid}.outcome.{field}")
     require(
-        not failures, f"extraction differs from authored facts: {', '.join(failures)}"
+        not failures,
+        f"extraction differs from the expected facts: {', '.join(failures)}",
     )
     return {"status": "passed", "episodes_checked": len(actual)}
 
 
 def seed_only_graph(graph):
-    """Fixed gold labels describe the 15 notes, not an evolving feedback journal."""
+    """The expected answers cover the 15 notes only, so leave out saved feedback."""
     view = graph.copy()
     view.remove_nodes_from(
         [
@@ -118,7 +119,7 @@ def main():
             and all(
                 r["extraction"]["provider"] == "ollama" for r in extraction["records"]
             ),
-            "live verification requires real Ollama extraction records",
+            "episodes were not extracted with Ollama",
         )
         expected = json.loads(
             (ROOT / "evaluation" / "expected_episodes.json").read_text(encoding="utf-8")
@@ -130,7 +131,7 @@ def main():
         )["cases"]
         report = {
             "model": extraction["model"],
-            "scope": "Authored seed notes only; runtime feedback is checked by python -m retail_agent agent-verify.",
+            "scope": "The 15 original notes; saved feedback is checked by agent-verify.",
             "extraction": check_extraction(extraction["records"], expected, graph),
             "retrieval": check_retrieval(graph, cases),
         }
@@ -138,11 +139,11 @@ def main():
     except (ValueError, OSError, KeyError) as error:
         parser.exit(1, f"Memory verification failed: {error}\n")
     print(
-        f"PASS: {report['extraction']['episodes_checked']} LLM-extracted episodes match the authored facts."
+        f"PASS: {report['extraction']['episodes_checked']} extracted episodes match the expected facts."
     )
     for result in report["retrieval"]["results"]:
         print(
-            f"PASS seed baseline: {result['product_id']} -> {[m['episode_id'] for m in result['matches']]} ({result['status']})"
+            f"PASS: {result['product_id']} -> {[m['episode_id'] for m in result['matches']]} ({result['status']})"
         )
     print(args.output)
 

@@ -1,1 +1,1 @@
-"""Synthetic retail graph package."""
+"""Builds, saves and queries the business graph."""

@@ -1,1 +1,1 @@
-"""Synthetic retail fixtures package."""
+"""Generator for the sample data."""

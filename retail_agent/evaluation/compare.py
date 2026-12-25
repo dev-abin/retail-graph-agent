@@ -1,4 +1,4 @@
-"""Compare the agent with simpler approaches on the approved decision scenarios.
+"""Compare the agent with simpler approaches on the decision scenarios.
 
 python -m retail_agent.evaluation.compare --label NAME
 

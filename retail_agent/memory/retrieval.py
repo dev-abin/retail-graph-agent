@@ -120,7 +120,7 @@ def current_situation(graph, product_id):
 
 
 # Field -> (weight, scale). Score contributions are weight / (1 + distance/scale).
-# Outcomes, historical actions and product IDs are deliberately not score inputs.
+# Outcomes, past actions and product IDs do not affect the score.
 SIMILARITY_FIELDS = {
     "expiry_pressure": {
         "days_to_expiry": (2, 7),

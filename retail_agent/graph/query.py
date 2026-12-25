@@ -11,8 +11,7 @@ from retail_agent.common import ROOT, require, write_json
 from retail_agent.graph.storage import load_graph
 
 
-# Fictional diagnostic thresholds, independent of the evaluation answers.
-# These classify observations; they are not recommendation/action policies.
+# Thresholds for describing a product. Limits on actions are in business_rules.json.
 DEFAULT_THRESHOLDS = {
     "recent_window_days": 7,
     "expiring_within_days": 14,
@@ -153,7 +152,7 @@ class GraphQueries:
 
 
 def verify_results(actual, expected):
-    """The oracle is read only after queries run; never used to calculate answers."""
+    """Compare query results with the separately calculated expected results."""
     failures = []
     for field in ("as_of_date", "window_start", "window_end", "metrics_by_product"):
         if actual[field] != expected[field]:

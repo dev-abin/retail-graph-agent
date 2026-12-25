@@ -1,4 +1,4 @@
-"""Offline unit tests use explicitly labeled fixtures; live extraction is verified separately."""
+"""Note validation, memory building and retrieval, without a model."""
 
 import copy
 import json

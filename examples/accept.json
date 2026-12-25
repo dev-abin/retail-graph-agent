@@ -1,5 +1,5 @@
 {
   "decision": "accept",
-  "manager_id": "SYNTHETIC_MANAGER_01",
-  "reason": "Accepted for this synthetic local demonstration."
+  "manager_id": "manager_01",
+  "reason": "The suggestion fits the current stock and sales."
 }

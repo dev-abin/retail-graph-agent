@@ -1,4 +1,4 @@
-"""Offline workflow tests inject a labeled fake model; live Ollama is verified separately."""
+"""Workflow and policy tests with a fake model; no Ollama server is needed."""
 
 import json
 import tempfile
@@ -33,7 +33,7 @@ def sample_proposal(discount=8):
 
 
 class FakeModel:
-    """Makes real tool requests but supplies authored proposals, never a production fallback."""
+    """Requests the tools like the real model, then returns fixed proposals."""
 
     def __init__(self, product="B01", proposals=None, tool_product=None):
         self.product = product
@@ -119,7 +119,7 @@ class AgentTests(unittest.TestCase):
     def correction(self, percentage=5):
         return {
             "decision": "correct",
-            "manager_id": "SYNTHETIC_TEST_MANAGER",
+            "manager_id": "test_manager",
             "reason": "Use a smaller short promotion and reassess.",
             "action": "discount",
             "parameters": {"discount_pct": percentage, "duration_days": 3},
@@ -324,7 +324,7 @@ class AgentTests(unittest.TestCase):
                 )
                 feedback = {
                     "decision": "correct",
-                    "manager_id": "SYNTHETIC_TEST_MANAGER",
+                    "manager_id": "test_manager",
                     "reason": "Local knowledge favours a different action.",
                     "action": action,
                     "parameters": parameters,

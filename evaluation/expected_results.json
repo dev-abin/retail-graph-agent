@@ -166,7 +166,6 @@
       "A01"
     ]
   },
-  "warning": "Evaluation fixture only. Do not supply expected answers to graph ingestion or query calculations.",
   "is_synthetic": true,
   "source_id": "synthetic_retail_fixture_v1"
 }

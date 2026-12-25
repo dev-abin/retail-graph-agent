@@ -1,5 +1,5 @@
 {
-  "description": "Author-labeled synthetic gold facts for extraction evaluation; never an extraction fallback.",
+  "description": "Hand-written expected facts for each manager note.",
   "episodes": {
     "E01": {
       "episode_id": "E01",

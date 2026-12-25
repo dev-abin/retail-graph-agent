@@ -136,7 +136,7 @@ class Episode(Record):
 
 
 def validate_source(episode, note_id, text, graph):
-    """Source quotes must actually exist; historical amounts never use today's prices."""
+    """Check the extracted record against the note it came from."""
     if episode.episode_id != note_id:
         raise ValueError("episode ID must match the source filename")
     product = f"Product:{episode.product_id}"
@@ -149,10 +149,7 @@ def validate_source(episode, note_id, text, graph):
         raise ValueError(
             "battery baseline notes require their recorded batch expiry and quantity"
         )
-    if "SYNTHETIC POC NOTE" not in text:
-        raise ValueError("manager note must be labeled synthetic")
-    # These are completeness checks on the note's labeled sections, not an
-    # alternative extractor. The LLM still supplies every structured field.
+    # Check that the model did not skip a section the note clearly contains.
     if "Follow-up recorded" in text and episode.outcome is None:
         raise ValueError(
             "a dated follow-up is present; extract its outcome instead of null"

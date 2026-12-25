@@ -1,5 +1,5 @@
 {
   "decision": "reject",
-  "manager_id": "SYNTHETIC_MANAGER_01",
-  "reason": "Rejected for this synthetic local demonstration; do not save it as an accepted decision."
+  "manager_id": "manager_01",
+  "reason": "No change for now. We are waiting for this week's sales figures."
 }

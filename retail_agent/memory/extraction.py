@@ -123,7 +123,7 @@ def extract_note(path, graph, base_url, model, timeout, cache_dir, force=False):
                 ]
             )
             continue
-        # Store actual model responses. There is no parser or fixture fallback.
+        # Keep the model reply so an unchanged note is not extracted twice.
         write_json(cache_path, {**fingerprint, "validated": True, "response": response})
         return episode, response, text, False
 

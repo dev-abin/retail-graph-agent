@@ -8,7 +8,7 @@ import sys
 COMMANDS = {
     "generate-data": (
         "fixtures.generate",
-        "Generate the synthetic CSV dataset and expected query results",
+        "Generate the sample CSV data and expected query results",
     ),
     "graph-build": ("graph.build", "Build the business graph from CSV data"),
     "graph-query": (
@@ -23,12 +23,12 @@ COMMANDS = {
     "memory-retrieve": ("memory.retrieval", "Retrieve comparable historical decisions"),
     "memory-verify": (
         "evaluation.memory",
-        "Check extraction and retrieval against seed expectations",
+        "Check extraction and retrieval against expected answers",
     ),
     "agent": ("agent.cli", "Start, show or resume a product review"),
     "agent-verify": (
         "evaluation.agent",
-        "Run or reuse the live Ollama agent demonstration",
+        "Check the agent end to end with the local model",
     ),
 }
 
@@ -39,7 +39,7 @@ def main():
     )
     parser = argparse.ArgumentParser(
         prog="python -m retail_agent",
-        description="Synthetic retail knowledge graph and recommendation agent.",
+        description="Retail knowledge graph and recommendation agent.",
         epilog="Commands:\n" + descriptions,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

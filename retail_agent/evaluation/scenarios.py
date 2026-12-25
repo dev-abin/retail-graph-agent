@@ -1,4 +1,4 @@
-"""Load the decision scenarios, check they are usable and write the review page.
+"""Load the decision scenarios, check they are usable and write the readable page.
 
 Runs the real retrieval and validation code but never calls a model:
 python -m retail_agent.evaluation.scenarios
@@ -255,11 +255,13 @@ def review_page(document, prepared):
     lines = [
         "# Decision scenarios",
         "",
-        f"Status: **{document['status']}**. Today is {document['as_of_date']} in every scenario.",
+        "32 made-up situations used to compare the agent with simpler approaches",
+        "([results](RESULTS.md)). The accepted answers were set before any model ran.",
+        f"Today is {document['as_of_date']} in every scenario.",
         "",
-        "Generated from `scenarios.json` by `python -m retail_agent.evaluation.scenarios`.",
-        "All data is made up. *dev* scenarios may be studied while improving the agent;",
-        "*test* scenarios may not.",
+        "*dev* scenarios were used to improve the agent; *test* scenarios were held back.",
+        "This page is generated from `scenarios.json` by",
+        "`python -m retail_agent.evaluation.scenarios`.",
         "",
         "## The rules behind the answers",
         "",
@@ -291,7 +293,7 @@ def review_page(document, prepared):
             lines.append("- **Past decisions:** nothing comparable found")
         answer = " or ".join(describe_option(o) for o in scenario["acceptable"])
         lines += [
-            f"- **Proposed answer:** {answer}",
+            f"- **Accepted answer:** {answer}",
             f"- **Why (rule {scenario['principle']}):** {scenario['why']}",
         ]
     return "\n".join(lines) + "\n"
@@ -316,7 +318,7 @@ def main():
     REVIEW_PAGE.write_text(
         review_page(document, prepared), encoding="utf-8", newline="\n"
     )
-    print(f"{len(prepared)} scenarios are usable. Review page: {REVIEW_PAGE}")
+    print(f"{len(prepared)} scenarios are usable. Saved {REVIEW_PAGE}")
 
 
 if __name__ == "__main__":

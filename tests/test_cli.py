@@ -76,7 +76,7 @@ class CommandTests(unittest.TestCase):
         self.assertIn("demo: awaiting_review", text)
         self.assertIn("Recommend: discount (8%, 7 days)", text)
         self.assertIn("new price INR 184, margin 23.9%", text)
-        self.assertIn("Based on:  E03, past decision on 2026-09-05", text)
+        self.assertIn("Based on:  E03 past decision, 2026-09-05", text)
         code, text = self.agent("start", "--product", "B01", *thread)
         self.assertEqual(code, 1)
         self.assertIn("thread already exists", text)

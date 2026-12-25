@@ -1,6 +1,6 @@
 # Results: is the agent better than something simpler?
 
-32 made-up decision scenarios with answers approved before any model ran
+32 made-up decision scenarios, with the accepted answers set before any model ran
 ([SCENARIOS.md](SCENARIOS.md)). 10 were used while improving the agent and 22 were
 held back. Model: `mimo-v2.6:9b-q4_K_M` (ID `cc58eacf0e3e`), Ollama 0.40.15.
 

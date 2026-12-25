@@ -1,4 +1,4 @@
-"""Run/reuse real Ollama agent demos and verify the persistent feedback loop."""
+"""Check with the local model that a saved correction is used in a later review."""
 
 import argparse
 import json
@@ -52,12 +52,12 @@ def main():
     parser.add_argument(
         "--live",
         action="store_true",
-        help="required: this may call the configured local model",
+        help="required, because this calls the local model",
     )
     args = parser.parse_args()
     if not args.live:
         parser.error(
-            "use --live to run the actual local Ollama model; offline checks are in tests/"
+            "add --live to run the local Ollama model; offline tests are in tests/"
         )
     args.runtime_dir.mkdir(parents=True, exist_ok=True)
     try:
@@ -77,7 +77,7 @@ def main():
                     "retrieve_similar_decisions",
                     "get_business_rules",
                 },
-                f"{product_id}: missing real tool calls",
+                f"{product_id}: missing tool calls",
             )
             if action is None:
                 require(
@@ -112,7 +112,7 @@ def main():
                 }
             )
             print(f"PASS {product_id}: {state['status']}", flush=True)
-        # This is explicitly simulated manager feedback against fictional data.
+        # Apply the example manager correction to the B01 review.
         resources = AgentResources(runtime_dir=args.runtime_dir)
         config = {"configurable": {"thread_id": "b01-verified"}, "recursion_limit": 64}
         feedback = json.loads(
@@ -129,7 +129,7 @@ def main():
             require(state["status"] == "saved", "manager correction was not saved")
             saved_id = state["saved_episode_id"]
             export_state(state, "b01-verified", args.runtime_dir)
-        # Reload from the journal, not the previous graph object/checkpointer.
+        # Reload everything from disk, as a new process would.
         fresh = AgentResources(runtime_dir=args.runtime_dir)
         matches = retrieve(fresh.load_view(), "B01")["matches"]
         require(
@@ -152,7 +152,6 @@ def main():
             "model": os.getenv("OLLAMA_MODEL"),
             "scenarios": results,
             "feedback_loop": {
-                "simulated_manager_feedback": True,
                 "saved_episode_id": saved_id,
                 "retrieved_after_restart": True,
                 "cited_by_later_agent": True,

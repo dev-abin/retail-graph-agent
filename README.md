@@ -38,11 +38,10 @@ Recommend: discount (12.5%, 7 days)
 Why:       E03 used a modest 8% discount for 7 days under expiry
            pressure; the current stock and margin headroom support a
            larger but still compliant 12.5% discount for 7 days. The 20%
-           minimum gross margin is preserved at ₹174, and the action
-           stays within the today's discount ceiling of 12.5% for 7
-           days. No advertising is added because the current conversion
-           and stock cover do not indicate a traffic shortfall.
-Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
+           minimum gross margin remains satisfied at ₹174 after
+           discount, and no advertising budget is needed because stock
+           cover is 55 days.
+Based on:  E03 past decision, 2026-09-05: B01 discount (8%, 7 days)
 Note:      the explanation contains figures that code has not checked
 Full details: artifacts/agent/traces/first.json
 ```
@@ -60,9 +59,9 @@ Today:     B01 at INR 200, 30.0% margin, 220 in stock, 28 sold last week
            180 units expire on 2026-11-21
 Decided:   discount (5%, 3 days)
            new price INR 190, margin 26.3%
-Why:       A smaller three-day promotion is sufficient for this
-           simulated review; reassess the remaining batch afterward.
-Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
+Why:       Start with a smaller three-day discount, then check how much
+           of the batch is left.
+Based on:  E03 past decision, 2026-09-05: B01 discount (8%, 7 days)
 Saved manager decision as E16; outcome is unknown.
 Full details: artifacts/agent/traces/first.json
 ```
@@ -78,16 +77,12 @@ Today:     B01 at INR 200, 30.0% margin, 220 in stock, 28 sold last week
 Recommend: discount (5%, 3 days)
            new price INR 190, margin 26.3%
 Why:       The manager correction E16 sets a 5% discount for 3 days,
-           keeping the discounted price above the 140 INR cost and
-           within the 15% cap. E03 and E01 show that modest discounts
-           help slow expiry without guaranteeing clearance, so the
-           smaller three-day promotion is the safer choice. The 200 INR
-           price and 12.5% today's discount ceiling both remain within
-           policy limits.
-Based on:  E16, manager correction on 2026-11-09: B01 discount (5%, 3
-           days)
-Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
-Based on:  E01, past decision on 2026-09-01: B02 discount (8%, 7 days)
+           keeping the discounted price above the 20% minimum gross
+           margin; E03 supports a modest discount under expiry pressure.
+           The 5% figure is below the 12.5% today's ceiling, so no limit
+           is breached.
+Based on:  E16 manager correction, 2026-11-09: B01 discount (5%, 3 days)
+Based on:  E03 past decision, 2026-09-05: B01 discount (8%, 7 days)
 Note:      the explanation contains figures that code has not checked
 Full details: artifacts/agent/traces/second.json
 ```
@@ -155,8 +150,8 @@ python -m retail_agent graph-query --verify
 ```
 
 **With the agent**, install [Ollama](https://ollama.com), start it and download the model
-(about 6.6 GB). Then read the 15 past decision notes into the graph, which took about
-6 minutes on the development PC:
+(about 6.6 GB). Then read the 15 past decision notes into the graph, which takes about
+6 minutes on a laptop GPU:
 
 ```powershell
 ollama pull mimo-v2.6:9b-q4_K_M
@@ -180,7 +175,7 @@ try another model that supports tools and structured output.
 | [retail_agent/evaluation/](retail_agent/evaluation/) | Scenarios, baselines and comparison |
 | [data/](data/), [raw/manager_notes/](raw/manager_notes/) | Made-up sales data and manager notes |
 
-[How the agent works](AGENT_README.md) covers the steps, limits and saved files.
+[How the agent works](HOW_IT_WORKS.md) covers the steps, limits and saved files.
 
 ## Tests
 

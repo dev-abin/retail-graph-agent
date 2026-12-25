@@ -1,1 +1,1 @@
-"""Synthetic retail evaluation package."""
+"""Scenarios, baselines and checks."""
