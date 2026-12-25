@@ -50,7 +50,7 @@ def summary(state):
         return []
     margin = 100 * (now["unit_price"] - now["unit_cost"]) / now["unit_price"]
     lines = [
-        f"Today:     {now['product_id']} at INR {now['unit_price']:g} ({margin:.1f}% margin), "
+        f"Today:     {now['product_id']} at INR {now['unit_price']:g}, {margin:.1f}% margin, "
         f"{now['available_quantity']} in stock, {now['last_7d_units_sold']} sold last week"
     ]
     if now["batch_expiry_date"]:
@@ -150,7 +150,7 @@ def main():
             )
         print(f"{args.thread}: {state['status']}")
         for line in summary(state):
-            print(textwrap.fill(line, width=88, subsequent_indent=" " * 11))
+            print(textwrap.fill(line, width=72, subsequent_indent=" " * 11))
         if state.get("saved_episode_id"):
             print(
                 f"Saved manager decision as {state['saved_episode_id']}; outcome is unknown."

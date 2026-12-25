@@ -11,7 +11,7 @@ a simple rule table? At first it did not: it lost 12 to 16 on 22 held-back
 scenarios. After the causes were found and fixed, it scored 19 to 16.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Sales and stock data] --> C[Knowledge graph]
     B[Past manager decisions] --> C
     C --> D[LLM drafts an action]
@@ -31,16 +31,17 @@ A batch of batteries is about to expire. The agent suggests a discount:
 > python -m retail_agent agent start --product B01 --thread first
 
 first: awaiting_review
-Today:     B01 at INR 200 (30.0% margin), 220 in stock, 28 sold last week
+Today:     B01 at INR 200, 30.0% margin, 220 in stock, 28 sold last week
            180 units expire on 2026-11-21
 Recommend: discount (12.5%, 7 days)
            new price INR 175, margin 20.0%
-Why:       E03 used a modest 8% discount for 7 days under expiry pressure; the current
-           stock and margin headroom support a larger but still compliant 12.5% discount
-           for 7 days. The 20% minimum gross margin is preserved at ₹174, and the action
-           stays within the today's discount ceiling of 12.5% for 7 days. No advertising
-           is added because the current conversion and stock cover do not indicate a
-           traffic shortfall.
+Why:       E03 used a modest 8% discount for 7 days under expiry
+           pressure; the current stock and margin headroom support a
+           larger but still compliant 12.5% discount for 7 days. The 20%
+           minimum gross margin is preserved at ₹174, and the action
+           stays within the today's discount ceiling of 12.5% for 7
+           days. No advertising is added because the current conversion
+           and stock cover do not indicate a traffic shortfall.
 Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
 Note:      the explanation contains figures that code has not checked
 Full details: artifacts/agent/traces/first.json
@@ -55,12 +56,12 @@ The manager thinks a smaller discount is enough, and corrects it:
 > python -m retail_agent agent resume --thread first --feedback examples/correct_b01.json
 
 first: saved
-Today:     B01 at INR 200 (30.0% margin), 220 in stock, 28 sold last week
+Today:     B01 at INR 200, 30.0% margin, 220 in stock, 28 sold last week
            180 units expire on 2026-11-21
 Decided:   discount (5%, 3 days)
            new price INR 190, margin 26.3%
-Why:       A smaller three-day promotion is sufficient for this simulated review;
-           reassess the remaining batch afterward.
+Why:       A smaller three-day promotion is sufficient for this
+           simulated review; reassess the remaining batch afterward.
 Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
 Saved manager decision as E16; outcome is unknown.
 Full details: artifacts/agent/traces/first.json
@@ -72,16 +73,19 @@ The next review of the same product follows that correction:
 > python -m retail_agent agent start --product B01 --thread second
 
 second: awaiting_review
-Today:     B01 at INR 200 (30.0% margin), 220 in stock, 28 sold last week
+Today:     B01 at INR 200, 30.0% margin, 220 in stock, 28 sold last week
            180 units expire on 2026-11-21
 Recommend: discount (5%, 3 days)
            new price INR 190, margin 26.3%
-Why:       The manager correction E16 sets a 5% discount for 3 days, keeping the
-           discounted price above the 140 INR cost and within the 15% cap. E03 and E01
-           show that modest discounts help slow expiry without guaranteeing clearance,
-           so the smaller three-day promotion is the safer choice. The 200 INR price and
-           12.5% today's discount ceiling both remain within policy limits.
-Based on:  E16, manager correction on 2026-11-09: B01 discount (5%, 3 days)
+Why:       The manager correction E16 sets a 5% discount for 3 days,
+           keeping the discounted price above the 140 INR cost and
+           within the 15% cap. E03 and E01 show that modest discounts
+           help slow expiry without guaranteeing clearance, so the
+           smaller three-day promotion is the safer choice. The 200 INR
+           price and 12.5% today's discount ceiling both remain within
+           policy limits.
+Based on:  E16, manager correction on 2026-11-09: B01 discount (5%, 3
+           days)
 Based on:  E03, past decision on 2026-09-05: B01 discount (8%, 7 days)
 Based on:  E01, past decision on 2026-09-01: B02 discount (8%, 7 days)
 Note:      the explanation contains figures that code has not checked
