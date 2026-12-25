@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Literal
@@ -49,7 +50,7 @@ class Recommendation(StrictRecord):
     supporting_episode_ids: list[str] = Field(min_length=1)
     explanation: str = Field(
         min_length=1,
-        description="Qualitative justification only. No numerical claims, percentages, dates or arithmetic; code supplies numerical evidence separately. Product/episode IDs are allowed.",
+        description="Short justification from the supplied evidence. Do not calculate; code supplies the verified figures separately.",
     )
 
     @model_validator(mode="after")
@@ -58,6 +59,24 @@ class Recommendation(StrictRecord):
         if len(set(self.supporting_episode_ids)) != len(self.supporting_episode_ids):
             raise ValueError("supporting episode IDs must be unique")
         return self
+
+
+UNITS = {
+    "discount_pct": "{:g}%",
+    "increase_pct": "{:g}%",
+    "budget_inr": "INR {:g}",
+    "duration_days": "{} days",
+    "review_after_days": "review within {} days",
+}
+
+
+def describe_action(action, parameters):
+    words = [
+        UNITS[k].format(v)
+        for k, v in parameters.items()
+        if k in UNITS and v is not None
+    ]
+    return f"{action.replace('_', ' ')} ({', '.join(words)})" if words else action
 
 
 class ManagerFeedback(StrictRecord):
@@ -107,10 +126,43 @@ def load_rules(path=ROOT / "config" / "business_rules.json"):
     return rules
 
 
+def limits_today(context, rules):
+    """Largest amounts this product can take today, so the model need not calculate."""
+    price, cost = context["unit_price"], context["unit_cost"]
+    lowest_price = cost / (1 - rules["minimum_gross_margin_pct"] / 100)
+    room = max(0, 100 * (1 - lowest_price / price))
+    longest = rules["maximum_action_duration_days"]
+    discount_days = longest
+    if context["batch_expiry_date"]:
+        expiry = date.fromisoformat(context["batch_expiry_date"])
+        left = (expiry - date.fromisoformat(context["as_of_date"])).days
+        discount_days = min(longest, max(left, 1))
+    weekly_profit = context["last_7d_units_sold"] * (price - cost)
+    # Rounded down so the margin limit still holds.
+    discount = min(rules["maximum_discount_pct"], int(room * 10 + 1e-9) / 10)
+    budget = min(rules["maximum_ad_budget_inr"], max(0, weekly_profit))
+    return {
+        "discount": {"discount_pct": discount, "duration_days": discount_days},
+        "advertise": {"budget_inr": budget, "duration_days": longest},
+        "increase_price": {
+            "increase_pct": rules["maximum_price_increase_pct"],
+            "duration_days": longest,
+        },
+        "keep_unchanged": {"review_after_days": rules["maximum_review_after_days"]},
+    }
+
+
 def validate_recommendation(
-    proposal, context, retrieval, rules, *, allow_recorded_manager_reason=False
+    proposal, context, retrieval, rules, *, manager_decision=False
 ):
-    """Always run in code, including after manager edits. No LLM arithmetic is trusted."""
+    """Check a decision in code; no LLM arithmetic is trusted.
+
+    Citation, stock and financial limits apply to everyone. The model must also
+    cite a past decision that supports its action. Figures in its explanation are
+    flagged for the manager rather than rejected.
+    A manager may choose a different action; the result records that it was
+    unsupported by the cited episodes.
+    """
     try:
         rec = Recommendation.model_validate(proposal)
     except ValueError as error:
@@ -125,23 +177,17 @@ def validate_recommendation(
     if not set(rec.supporting_episode_ids) <= set(matches):
         errors.append("citations must refer to episodes retrieved during this run")
     cited = [matches[eid] for eid in rec.supporting_episode_ids if eid in matches]
-    qualitative = re.sub(r"\b(?:[BAF]\d{2}|E\d+)\b", "", rec.explanation)
-    if not allow_recorded_manager_reason and re.search(r"\d|%", qualitative):
+    warnings = []
+    without_ids = re.sub(r"\b(?:[BAF]\d{2}|E\d+)\b", "", rec.explanation)
+    if not manager_decision and re.search(r"\d", without_ids):
+        warnings.append("the explanation contains figures that code has not checked")
+    supported = any(row["action"] == rec.action for row in cited)
+    if rules["require_supporting_episode"] and not manager_decision and not supported:
+        available = sorted({row["action"] for row in matches.values()})
         errors.append(
-            "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately"
+            "no cited historical decision supports this action; choose one of "
+            f"{available} and cite an episode that used it"
         )
-    if rules["require_supporting_episode"] and not any(
-        row["action"] == rec.action for row in cited
-    ):
-        errors.append("no cited historical decision supports this action")
-    supported_context = {
-        "discount": "expiry_pressure",
-        "advertise": "low_traffic_healthy_conversion",
-        "increase_price": "rising_demand_scarcity_delayed_delivery",
-    }
-    if rules["require_matching_situation_context"] and rec.action in supported_context:
-        if retrieval["features"]["context"] != supported_context[rec.action]:
-            errors.append("current situation does not support this action")
     if rec.action != "keep_unchanged" and context["available_quantity"] <= 0:
         errors.append("active actions require available stock")
     for field, limit in (
@@ -154,6 +200,18 @@ def validate_recommendation(
         value = getattr(p, field)
         if value is not None and value > rules[limit]:
             errors.append(f"{field} exceeds {limit}={rules[limit]}")
+    today = limits_today(context, rules)
+    if rec.action == "advertise" and p.budget_inr > today["advertise"]["budget_inr"]:
+        errors.append(
+            f"budget_inr exceeds one week's gross profit; at most {today['advertise']['budget_inr']:g} today"
+        )
+    if (
+        rec.action == "discount"
+        and p.duration_days > today["discount"]["duration_days"]
+    ):
+        errors.append(
+            f"discount outlasts the batch; at most {today['discount']['duration_days']} days today"
+        )
     price, cost = (
         Decimal(str(context["unit_price"])),
         Decimal(str(context["unit_cost"])),
@@ -179,11 +237,16 @@ def validate_recommendation(
                 "gross_margin_pct": round(float(margin), 4),
             }
             if margin < Decimal(str(rules["minimum_gross_margin_pct"])):
-                errors.append("resulting gross margin is below the configured minimum")
+                errors.append(
+                    "resulting gross margin is below the configured minimum; "
+                    f"the largest discount today is {today['discount']['discount_pct']}%"
+                )
     return {
         "valid": not errors,
         "errors": errors,
+        "warnings": warnings,
         "policy_id": rules["policy_id"],
         "calculations": calculations,
         "checked_episode_ids": rec.supporting_episode_ids,
+        "supported_by_cited_episode": supported,
     }

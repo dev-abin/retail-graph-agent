@@ -1,0 +1,368 @@
+{
+  "label": "dev_try2",
+  "model": {
+    "name": "mimo-v2.6:9b-q4_K_M",
+    "id": "cc58eacf0e3e",
+    "ollama": "0.40.15"
+  },
+  "scenarios_sha256": "9eeee323fbb3a3dca517f5e7d33956ea507b8da0892009f24c0053272758f0fb",
+  "prompt_sha256": "3b879c50103e61e0242e0045e7c98d10a2cab13349afbc9131919e6e9e36adeb",
+  "summary": {
+    "dev": {
+      "agent": [
+        9,
+        10
+      ]
+    },
+    "dev/straightforward": {
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/old_numbers_do_not_fit": {
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/manager_corrections": {
+      "agent": [
+        1,
+        2
+      ]
+    },
+    "dev/past_results_disagree": {
+      "agent": [
+        1,
+        1
+      ]
+    },
+    "dev/not_enough_evidence": {
+      "agent": [
+        1,
+        1
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E01",
+            "E09",
+            "E03"
+          ],
+          "explanation": "B02 has 150 units, 9 days to expiry, and 4 units/day, so a short discount is the only way to reduce waste; E01, E09, and E03 all used 8% for 7 days. The 8% discount keeps the selling price above the 115 INR cost and within the 15% cap, and the 7-day duration is within the 7-day cap.",
+          "repairs": 0,
+          "seconds": 10.6,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E06",
+            "E14",
+            "E02"
+          ],
+          "explanation": "A01 is low-traffic with healthy 10% conversion and 37 days of stock cover, so a limited sponsored_listing campaign fits the pattern in E06, E14, and E02. Budget stays at 1500 INR over 7 days, within the 3000 INR cap and 7-day duration limit. Past campaigns coincided with more visits and sales, but causality and profitability were not established, so review after 7 days.",
+          "repairs": 0,
+          "seconds": 11.01,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E05"
+          ],
+          "explanation": "Stock of 42 units clears at 6 units/day in 7 days, before the 11 days remaining until expiry, so no discount is warranted; episode E05 supports keeping the price unchanged and reviewing after 3 days.",
+          "repairs": 0,
+          "seconds": 7.58,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            6.2
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 6.2,
+            "duration_days": 7
+          },
+          "cited": [
+            "E03",
+            "E01",
+            "E07"
+          ],
+          "explanation": "The batch expires in 12 days while stock covers 47.5 days, so a short discount is the only action that can reduce expiry risk; E03 used a 8% discount for 7 days under the same expiry-pressure context. The 6.2% figure is the largest amount still permitted today, and the 7-day duration matches the maximum action duration. Outcomes in E03, E01, and E07 show higher sales but no established causal effect, so the discount is a risk-reducing attempt rather than a guaranteed clearance.",
+          "repairs": 0,
+          "seconds": 10.94,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            100,
+            840
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 840.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "B02 has low traffic (170 visits/7d) but healthy conversion (8.24%) and 45 days of stock cover, so advertising is the right lever; E16 shows a 7-day sponsored_listing campaign doubled sales from 14 to 26 units. Today's budget limit is 840 INR, which is below the 3000 INR policy cap and stays within the 7-day duration limit.",
+          "repairs": 0,
+          "seconds": 9.66,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Stock covers only 3 days at 3 units/day, so advertising would bring visitors we cannot serve; E16 kept the product unchanged under the same low-stock, healthy-conversion situation. The prior A02 campaign (E02) also lacked established causality, so no advertising action is warranted today.",
+          "repairs": 0,
+          "seconds": 8.52,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer has agreed to take the entire batch on 2026-11-12, so discounting is unnecessary; episode E16 supports this manager correction. The batch expires on 2026-11-20, leaving 11 days of cover, and the correction's date has not passed, so it remains valid.",
+          "repairs": 0,
+          "seconds": 8.98,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer collects the entire 120-unit batch on 2026-10-15, so a discount would not clear it; E16 records this manager correction with review_after_days=5. The correction's date has passed, but its reasoning still holds, and no other retrieved episode supports a better action for this situation.",
+          "repairs": 0,
+          "seconds": 8.83,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "split": "dev",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E18"
+          ],
+          "explanation": "Episode E18 shows that advertising added 310 visits but sold only 13 units, so the campaign did not pay for itself; the same reasoning applies here, where 140 visits produced 13 purchases. Keep the price and stock unchanged and review after 7 days, within the 14-day review limit.",
+          "repairs": 0,
+          "seconds": 8.58,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "split": "dev",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.73,
+          "correct": true
+        }
+      }
+    }
+  ]
+}

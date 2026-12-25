@@ -1,1 +1,1 @@
-"""Synthetic retailer evaluation package."""
+"""Synthetic retail evaluation package."""

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from retail_agent.common import ROOT
+from retail_agent.common import ROOT, require
 from retail_agent.graph.storage import load_graph, save_graph
 from retail_agent.memory.build import add_episodes
 from retail_agent.memory.store import DecisionStore, project_feedback
@@ -26,6 +26,10 @@ class AgentResources:
         self.rules = load_rules(self.rules_path)
 
     def load_view(self):
+        require(
+            self.seed_path.exists(),
+            f"{self.seed_path} not found; run python -m retail_agent notes-extract first",
+        )
         records = json.loads(self.seed_path.read_text(encoding="utf-8"))["records"]
         graph = add_episodes(load_graph(self.graph_path), records)
         return project_feedback(graph, self.store.records(), self.store.path)

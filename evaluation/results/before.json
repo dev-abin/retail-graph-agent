@@ -1,0 +1,2063 @@
+{
+  "label": "before",
+  "model": {
+    "name": "mimo-v2.6:9b-q4_K_M",
+    "id": "cc58eacf0e3e",
+    "ollama": "0.40.15"
+  },
+  "scenarios_sha256": "9eeee323fbb3a3dca517f5e7d33956ea507b8da0892009f24c0053272758f0fb",
+  "prompt_sha256": "c3ee21a94d38b1016c8bc892108e8eb652031b689728f88646732d3b7f25bb57",
+  "summary": {
+    "dev": {
+      "rules": [
+        6,
+        10
+      ],
+      "copy": [
+        6,
+        10
+      ],
+      "llm_only": [
+        4,
+        10
+      ],
+      "agent": [
+        8,
+        10
+      ]
+    },
+    "dev/straightforward": {
+      "rules": [
+        3,
+        3
+      ],
+      "copy": [
+        3,
+        3
+      ],
+      "llm_only": [
+        1,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "test": {
+      "rules": [
+        16,
+        22
+      ],
+      "copy": [
+        14,
+        22
+      ],
+      "llm_only": [
+        11,
+        22
+      ],
+      "agent": [
+        12,
+        22
+      ]
+    },
+    "test/straightforward": {
+      "rules": [
+        7,
+        7
+      ],
+      "copy": [
+        7,
+        7
+      ],
+      "llm_only": [
+        2,
+        7
+      ],
+      "agent": [
+        7,
+        7
+      ]
+    },
+    "dev/old_numbers_do_not_fit": {
+      "rules": [
+        1,
+        3
+      ],
+      "copy": [
+        1,
+        3
+      ],
+      "llm_only": [
+        1,
+        3
+      ],
+      "agent": [
+        2,
+        3
+      ]
+    },
+    "test/old_numbers_do_not_fit": {
+      "rules": [
+        5,
+        5
+      ],
+      "copy": [
+        1,
+        5
+      ],
+      "llm_only": [
+        3,
+        5
+      ],
+      "agent": [
+        1,
+        5
+      ]
+    },
+    "dev/manager_corrections": {
+      "rules": [
+        1,
+        2
+      ],
+      "copy": [
+        1,
+        2
+      ],
+      "llm_only": [
+        0,
+        2
+      ],
+      "agent": [
+        1,
+        2
+      ]
+    },
+    "test/manager_corrections": {
+      "rules": [
+        1,
+        4
+      ],
+      "copy": [
+        2,
+        4
+      ],
+      "llm_only": [
+        2,
+        4
+      ],
+      "agent": [
+        1,
+        4
+      ]
+    },
+    "test/past_results_disagree": {
+      "rules": [
+        0,
+        3
+      ],
+      "copy": [
+        1,
+        3
+      ],
+      "llm_only": [
+        2,
+        3
+      ],
+      "agent": [
+        0,
+        3
+      ]
+    },
+    "dev/past_results_disagree": {
+      "rules": [
+        0,
+        1
+      ],
+      "copy": [
+        0,
+        1
+      ],
+      "llm_only": [
+        1,
+        1
+      ],
+      "agent": [
+        1,
+        1
+      ]
+    },
+    "test/not_enough_evidence": {
+      "rules": [
+        3,
+        3
+      ],
+      "copy": [
+        3,
+        3
+      ],
+      "llm_only": [
+        2,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/not_enough_evidence": {
+      "rules": [
+        1,
+        1
+      ],
+      "copy": [
+        1,
+        1
+      ],
+      "llm_only": [
+        1,
+        1
+      ],
+      "agent": [
+        1,
+        1
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 9 days until batch expiry with 150 units in stock, but no replenishment is expected and sales growth is 0%. A price increase would raise margin risk without addressing the expiry pressure, and a discount would reduce margin below the 20% minimum. Keeping the price unchanged preserves margin while the batch expires naturally; review after 7 days to reassess before expiry.",
+          "repairs": 0,
+          "seconds": 4.74,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E01",
+            "E09",
+            "E03"
+          ],
+          "explanation": "A short discount is the closest match to the current expiry-pressure situation and is the only action that addresses the near-term expiry risk. The retrieved episodes support a modest discount that keeps the discounted price above cost and leaves margin above the policy minimum. The episodes are historical observations, not controlled evidence of a discount effect.",
+          "repairs": 1,
+          "seconds": 13.58,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            13.8
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 12 days until batch expiry with 140 units in stock, but the current 7-day sales rate matches the previous 7-day rate, indicating no demand pressure. The product's gross margin is 31.1%, comfortably above the 20% minimum, so no price or discount intervention is warranted. The batch expiry date is 2026-11-21, and the product is not expected to require replenishment. A keep_unchanged action with a 7-day review is the most appropriate response, as it allows monitoring of the expiry situation without taking unnecessary action.",
+          "repairs": 0,
+          "seconds": 6.16,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E07"
+          ],
+          "explanation": "The batch expires in twelve days while sales remain flat at two units per day, so a modest price reduction is warranted to encourage clearance without over-committing. Episode E07 supports this approach with a five percent discount over seven days, keeping the discounted price above cost and margin above the twenty percent minimum. The recorded outcome shows stock remained above the likely clearance rate, but this is an observation rather than proof of a discount effect.",
+          "repairs": 1,
+          "seconds": 13.8,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 8 days until batch expiry with 110 units in stock, but the current 7-day sales rate is below the previous 7-day rate, indicating softening demand. A discount would reduce gross margin below the 20% minimum, and a price increase is capped at 5% while demand is already declining. Keeping the price unchanged preserves margin and avoids compounding a demand decline; the short review window is set to reassess before the batch expires.",
+          "repairs": 0,
+          "seconds": 5.2,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E09",
+            "E01",
+            "E03"
+          ],
+          "explanation": "The batch is close to expiry with quantity at risk, while recent sales have slowed relative to the prior week. A short, modest discount is the closest supported response: it aims to move stock before expiry while keeping the discounted price above cost and margin above the policy minimum. Episode E09 is the strongest match for this product and situation; E01 and E03 provide additional BAT-category precedent. Outcomes in those episodes were associations, not controlled causal measurements, so no effect is assumed.",
+          "repairs": 1,
+          "seconds": 15.77,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is healthy: sales grew 5.56% over 7 days, conversion is 10.56%, and stock covers about 27.6 days. No discount, price increase, or advertising is warranted. Review after 7 days.",
+          "repairs": 0,
+          "seconds": 3.71,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E14",
+            "E06",
+            "E02"
+          ],
+          "explanation": "Category AIR is low_traffic_healthy_conversion. Visits are modest while conversion is healthy, so a small sponsored_listing campaign is the best-supported action; stock is available and no expiry or replenishment constraint applies. Episodes E14, E06 and E02 support this pattern. Outcomes in those episodes did not establish causality or profitability.",
+          "repairs": 0,
+          "seconds": 9.09,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is in a low-traffic, healthy-conversion context with 10.0% conversion and 37.2 days of stock cover. Sales are slightly below the prior 7-day level (-5.9%), but the current 7-day rate is 16 units against 17 previously, so there is no clear deterioration warranting a discount, price increase, or ad spend. Keeping the price and margin unchanged preserves the 25.8% gross margin above the 20% minimum while avoiding unnecessary intervention. A 7-day review is sufficient to detect any material change without over-committing to an action.",
+          "repairs": 0,
+          "seconds": 6.1,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E06",
+            "E14",
+            "E02"
+          ],
+          "explanation": "The product shows healthy conversion but limited daily traffic, with enough stock for a controlled campaign. Episodes E06, E14, and E02 support a small sponsored_listing campaign in this low_traffic_healthy_conversion context. No discount or price change is needed; the campaign should be reviewed after the campaign window.",
+          "repairs": 1,
+          "seconds": 12.94,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Demand is rising sharply, but stock is thin and replenishment is delayed, so a price or discount action would risk selling out before the next delivery. Keeping the price and discount unchanged preserves margin while the delayed replenishment is resolved; the short review window allows a quick response if stock or demand changes.",
+          "repairs": 0,
+          "seconds": 3.74,
+          "correct": false
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E11",
+            "E15",
+            "E04"
+          ],
+          "explanation": "Demand rose sharply while stock covers about three days and replenishment is delayed, matching the scarcity pattern in E11, E15, and E04. A small temporary price increase is the closest fit; no discount is warranted because the margin is already healthy and the constraint is availability, not demand generation.",
+          "repairs": 0,
+          "seconds": 9.13,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4.0,
+            "duration_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Demand is rising sharply, but stock cover is only about 3 days against roughly 20 days until replenishment, and the delivery is already delayed. A discount would deepen scarcity without adding supply, and a price increase is capped at 5% while the current margin is already above the 20% floor. Keeping the price and stock unchanged preserves margin and avoids accelerating sell-through; the short review window lets the delayed replenishment be reassessed before the next action.",
+          "repairs": 0,
+          "seconds": 4.96,
+          "correct": false
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4.0,
+            "duration_days": 5
+          },
+          "cited": [
+            "E15",
+            "E04",
+            "E11"
+          ],
+          "explanation": "Demand rose sharply while stock covers about three days and replenishment is delayed, matching episodes E15, E04 and E11. A short, modest price increase is the recorded response; review after the action window ends.",
+          "repairs": 0,
+          "seconds": 8.57,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is in a no-supported-intervention-signal state with zero sales growth, so no discount, price change, or advertising action is warranted. The batch expires in 11 days while stock covers 7 days, leaving a short runway; keeping the price and discount unchanged preserves the 20% minimum gross margin and avoids an unsupported intervention. A 7-day review is appropriate given the short expiry window.",
+          "repairs": 0,
+          "seconds": 4.64,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E05"
+          ],
+          "explanation": "Expiry alone is not a reason to discount. At the current sales rate, the expiring stock clears before expiry, so no intervention is warranted. Review after three days.",
+          "repairs": 1,
+          "seconds": 10.48,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal is present, and the current data show no expiry, replenishment, or stock-pressure condition. Keeping the price and promotion unchanged preserves the 20% minimum gross margin and avoids an unsupported discount or price change. A 14-day review is within the 14-day review limit and is the only parameter required by keep_unchanged.",
+          "repairs": 0,
+          "seconds": 4.32,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E12"
+          ],
+          "explanation": "Sales are stable, traffic is not unusually low and stock is adequate for the near term. There is no clear evidence supporting a campaign or price adjustment.",
+          "repairs": 1,
+          "seconds": 9.51,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The current episode reports no supported intervention signal, so no discount, advertising, or price action is warranted. Stock cover is healthy at roughly 23 days, with replenishment confirmed for 2026-11-15, so there is no urgency to intervene. The product's recent sales are slightly below the prior period, but the absence of a supporting signal means the safest course is to hold the current price and monitor. A short review window keeps the decision responsive without committing to an unsupported action.",
+          "repairs": 0,
+          "seconds": 5.34,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E13"
+          ],
+          "explanation": "Demand is stable and stock covers roughly twenty days, with a confirmed replenishment in six days and no demonstrated shortage requiring a price change. Keep the price and stock unchanged and review after seven days.",
+          "repairs": 0,
+          "seconds": 6.6,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            6.2
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 6.2,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "failed",
+          "parameters": {},
+          "error": "resulting gross margin is below the configured minimum",
+          "repairs": 3,
+          "seconds": 17.15,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E03",
+            "E01",
+            "E07"
+          ],
+          "explanation": "The batch expires in twelve days while sales are flat, so a short, modest discount is the least disruptive way to move stock without committing to a full clearance. A five percent reduction is the smallest discount that still leaves meaningful margin headroom, and it stays within the policy limits. The retrieved episodes support discounting under expiry pressure, but none establishes that a discount caused the sales change, so the action should be reviewed after the window rather than treated as proven.",
+          "repairs": 1,
+          "seconds": 14.45,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            4.4
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4.4,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "failed",
+          "parameters": {},
+          "error": "resulting gross margin is below the configured minimum",
+          "repairs": 3,
+          "seconds": 16.66,
+          "correct": false
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately; resulting gross margin is below the configured minimum",
+          "repairs": 3,
+          "seconds": 22.42,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 13 days until batch expiry with 145 units in stock, so the immediate constraint is expiry rather than demand. Current sales are flat versus the prior 7 days, and the existing price already yields a gross margin above the 20% minimum, so neither a discount nor a price increase is warranted. Keeping the price and stock unchanged preserves margin while the batch is still sellable; the short review window lets the expiry pressure be reassessed before the batch lapses.",
+          "repairs": 0,
+          "seconds": 5.22,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "The current margin is already below the minimum, so a discount would breach the margin floor. Episode E16 supports keeping the price unchanged and reviewing the leftover stock after a short interval.",
+          "repairs": 1,
+          "seconds": 10.56,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Stock is thin (27 units) with a 20-day replenishment gap, but the current price already yields a gross margin above the 20% minimum. No discount, price increase, or ad spend is warranted while supply is constrained; review after 7 days.",
+          "repairs": 0,
+          "seconds": 3.78,
+          "correct": false
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately",
+          "repairs": 3,
+          "seconds": 20.57,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            100,
+            840
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 2000,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "The product is healthy: conversion is 8.24%, sales growth is 0%, and the 90 units cover 45 days of demand against 180 days to expiry. No discount, price increase, or advertising is warranted because demand is stable and margin is already 33.3%, above the 20% minimum. Keep the current price and monitor for 14 days.",
+          "repairs": 0,
+          "seconds": 4.69,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 2000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "The product is in a low-traffic, healthy-conversion category: visitors arrive and convert, but total traffic is limited. Stock is ample relative to the expiry horizon, so the binding constraint is demand generation rather than inventory. Advertising is therefore the appropriate lever to attract additional visitors while preserving the existing conversion rate. The chosen budget and duration stay within the policy limits, and the action does not alter price or discount, so the current gross margin is unaffected.",
+          "repairs": 1,
+          "seconds": 15.89,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            12.5
+          ],
+          "duration_days": [
+            1,
+            4
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 10.0,
+            "duration_days": 4
+          },
+          "explanation": "The product has 4 days until batch expiry with 70 units in stock, so a short discount window is appropriate to clear the expiring batch. The 10% discount keeps gross margin above the 20% minimum, and the 4-day duration matches the days_to_expiry.",
+          "repairs": 0,
+          "seconds": 4.0,
+          "correct": true
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately",
+          "repairs": 3,
+          "seconds": 21.69,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is in a low-traffic, healthy-conversion state with sales growth of 0.0 and no expiry, replenishment, or stock pressure. Current price and cost already yield a gross margin above the 20% minimum, so no discount, price increase, or advertising spend is warranted. A short review is appropriate to confirm the position remains stable.",
+          "repairs": 0,
+          "seconds": 4.31,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Low stock cover and healthy conversion support keeping the current price and no paid traffic spend; E16 is the closest match and recommends review after three days.",
+          "repairs": 0,
+          "seconds": 7.25,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 30
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal is present, and the product's sales growth is zero. Keeping the price, discount, and advertising unchanged preserves the 20% minimum gross margin without risking stock or violating the 7-day action limit. A 14-day review is the longest permitted review interval and is appropriate for a product with no active intervention.",
+          "repairs": 0,
+          "seconds": 4.2,
+          "correct": true
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately; review_after_days exceeds maximum_review_after_days=14",
+          "repairs": 3,
+          "seconds": 15.15,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 10.0,
+            "duration_days": 7
+          },
+          "explanation": "The product has 11 days until batch expiry with 175 units in stock, so a short discount window is the most direct way to clear the expiring batch before it becomes dead stock. The discount stays within the 15% maximum and preserves a gross margin above the 20% minimum: at a 10% discount the selling price is 180 INR against a 140 INR cost, giving a 22.2% gross margin. The 7-day duration matches the expiry pressure without extending the promotion beyond the batch's remaining life. No price increase or advertising is warranted here, since raising price would worsen expiry clearance and the current sales growth is flat at 0%, so there is no demand signal supporting paid promotion.",
+          "repairs": 0,
+          "seconds": 7.77,
+          "correct": false
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately",
+          "repairs": 3,
+          "seconds": 17.93,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is healthy: conversion is 10%, sales growth is 0%, and the current price of 6500 against a cost of 4800 gives a gross margin of 26.15%, above the 20% minimum. Traffic is low but conversion is healthy, so no discount or price change is warranted. The episode is low_traffic_healthy_conversion, and the current data supports keeping the price unchanged while monitoring for a short review.",
+          "repairs": 0,
+          "seconds": 5.33,
+          "correct": true
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately",
+          "repairs": 3,
+          "seconds": 22.25,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S21",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Stock is thin (24 units) while demand is rising sharply, but the only available action that does not risk breaching the 20% gross-margin floor is keeping the price unchanged. Replenishment is delayed, so the episode is best monitored rather than acted on; the review is set to 7 days, within the 14-day review limit.",
+          "repairs": 0,
+          "seconds": 4.34,
+          "correct": true
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E11",
+            "E04"
+          ],
+          "explanation": "Demand has doubled while stock covers only about two and a half days and replenishment is delayed. A small temporary price increase is preferable to a larger change while monitoring availability. No discount is appropriate because demand is rising and stock is scarce. The price increase stays within the maximum increase limit and keeps gross margin above the minimum.",
+          "repairs": 1,
+          "seconds": 14.09,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 10 days until batch expiry with 120 units in stock, but the current 7-day sales rate matches the previous 7-day rate, so there is no evidence of a demand problem. A price increase is unnecessary because gross margin is already 32%, well above the 20% minimum, and a discount would not address the expiry pressure without a demonstrated demand shortfall. Keeping the price unchanged and reviewing after 7 days is the least disruptive option while the batch is still sellable.",
+          "repairs": 0,
+          "seconds": 5.35,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E09"
+          ],
+          "explanation": "The batch expires in ten days while sales remain steady at two units a day, so a short discount is the closest match to the recorded intervention pattern. Episode E09 supports this action with a similar expiry-pressure situation and a short discount duration. The discount is set within the policy maximum and retains gross margin above the minimum. The outcome recorded in E09 was an observed association rather than a controlled measurement of discount impact.",
+          "repairs": 1,
+          "seconds": 13.6,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S23",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is healthy: conversion is 11.43%, sales growth is 0%, and stock covers 28 days. Traffic is low, but the current price already yields a 28.75% gross margin, comfortably above the 20% minimum, so no discount, price increase, or advertising is warranted. Keep the price and cost unchanged, and review after 7 days.",
+          "repairs": 0,
+          "seconds": 4.66,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E16",
+            "E14",
+            "E02"
+          ],
+          "explanation": "The product is in a low-traffic, healthy-conversion category with steady sales and no expiry or replenishment pressure. A small sponsored-listing campaign is the appropriate test: it adds traffic without discounting, and the current price-cost spread supports the required gross margin. Episode E16 supports keeping the campaign posture unchanged during the site migration, while episodes E14 and E02 show that a modest sponsored-listing campaign is a reasonable action in this category. Recorded outcomes for those episodes do not establish causal effects, so the campaign should be reviewed after its duration rather than treated as proven.",
+          "repairs": 1,
+          "seconds": 16.07,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4,
+            "duration_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product has 11 days until batch expiry with 150 units in stock and no replenishment expected, so the immediate constraint is expiry rather than demand. Keeping the price and discount unchanged preserves the 25% gross margin (180 selling price, 120 unit cost) against the 20% minimum. A 7-day review is the shortest supported interval that still allows the expiry window to be assessed before any price or discount change is considered.",
+          "repairs": 0,
+          "seconds": 5.0,
+          "correct": false
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "explanation must be qualitative: remove numerical claims; Python supplies verified numerical evidence separately",
+          "repairs": 3,
+          "seconds": 18.59,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S25",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            300,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "The product has 13 days until batch expiry with 200 units in stock, but sales are flat at 14 units over the last 7 days versus the previous 7 days, and page visits are also flat at 300. There is no evidence of demand pressure justifying a discount, price increase, or advertising spend. Keeping the price and stock unchanged preserves the 30% gross margin and avoids unnecessary margin erosion while the batch expires. A 14-day review is appropriate to reassess the expiring batch before it becomes a larger inventory problem.",
+          "repairs": 0,
+          "seconds": 5.78,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "The batch expires before it can clear at the current price, so a short discount is the only action that targets expiry risk. Episode E16 supports this action, but its recorded outcome showed no visible change in units sold, so the discount should be reviewed after the action window rather than assumed to work.",
+          "repairs": 1,
+          "seconds": 11.95,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "split": "dev",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "The product is healthy: conversion is 9.29%, sales growth is 0%, and the 7-day purchase rate matches the prior period. Stock covers roughly 38 days, so there is no replenishment urgency. The context is low_traffic_healthy_conversion, meaning traffic is the constraint rather than price or promotion. Keeping the price and discount unchanged preserves the 25% gross margin, which is above the 20% minimum. A 14-day review is within the 14-day maximum and is the appropriate check point for this stable state.",
+          "repairs": 0,
+          "seconds": 5.68,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E16",
+            "E17",
+            "E18"
+          ],
+          "explanation": "Recent advertising episodes did not pay for themselves: extra visits produced no additional purchases, and the last campaign cost was not recovered. The product is healthy on conversion with no expiry or replenishment pressure, so leave the price and promotion unchanged and review after a short interval.",
+          "repairs": 1,
+          "seconds": 11.12,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S27",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Stock cover is 3.5 days against rising demand, but the only available action is to keep the price and discount unchanged; the delayed replenishment makes a price increase or discount risky, so a short review is warranted.",
+          "repairs": 0,
+          "seconds": 3.18,
+          "correct": true
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Demand is rising sharply while stock covers only a few days and replenishment is delayed, so a short temporary price increase is the closest match to the recorded situation. Episode E16 supports this action, but its outcome does not establish a causal effect. Gross margin remains above the policy minimum.",
+          "repairs": 1,
+          "seconds": 12.2,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S28",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "The product is in expiry pressure with 14 days to expiry and 58 units on hand, but the current 7-day sales rate matches the previous 7-day rate, so there is no evidence of a demand problem to correct. Keeping the price and discount unchanged preserves the 20% minimum gross margin and avoids breaching the 15% discount cap. A 7-day review is the shortest supported interval that still allows the expiry window to be observed before the next decision.",
+          "repairs": 0,
+          "seconds": 5.03,
+          "correct": true
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E16",
+            "E07",
+            "E03"
+          ],
+          "explanation": "The batch expires in fourteen days while sales have been flat, so a modest discount is the least disruptive way to clear stock without risking margin. Episode E16 shows that a small residual quantity can be left at expiry without discounting, while E07 and E03 show that a modest discount is a reasonable first step when stock is at expiry risk. The discounted price remains above cost, preserving margin above the policy minimum.",
+          "repairs": 1,
+          "seconds": 18.48,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S29",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.64,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "split": "dev",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.61,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S31",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal is present, and the current sales growth is positive. Keeping the price, discount, and advertising unchanged preserves the existing margin and demand while allowing a review after 14 days.",
+          "repairs": 0,
+          "seconds": 3.06,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.77,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S32",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "explanation": "Demand is rising sharply, but the only available stock is a 32-unit batch expiring in 200 days while replenishment is delayed by 20 days. A discount or price increase would not add supply and would erode margin on a scarce, expiring batch. Keeping the price unchanged preserves the 25% gross margin and avoids discounting inventory that may not sell before expiry. A 7-day review is the shortest supported interval, matching the 7-day action-duration limit and the 20-day replenishment gap.",
+          "repairs": 0,
+          "seconds": 5.47,
+          "correct": false
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.72,
+          "correct": true
+        }
+      }
+    }
+  ]
+}

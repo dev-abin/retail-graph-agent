@@ -14,6 +14,11 @@ def save_graph(path, graph):
 
 def load_graph(path):
     """Load node-link JSON, rejecting endpoints NetworkX would silently create."""
+    require(
+        Path(path).exists(),
+        f"{path} not found; run the README steps that build it "
+        "(graph-build, then notes-extract and memory-build)",
+    )
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     require(
         data.get("graph", {}).get("schema_version") == 2,

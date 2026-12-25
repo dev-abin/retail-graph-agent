@@ -16,9 +16,18 @@ from retail_agent.memory.retrieval import current_situation
 from retail_agent.policy import (
     ManagerFeedback,
     Recommendation,
+    limits_today,
     load_rules,
     validate_recommendation,
 )
+
+
+def readable_json(message):
+    try:
+        value = json.loads(message.content)
+    except (AttributeError, TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
 
 
 def build_workflow(
@@ -157,6 +166,8 @@ def build_workflow(
             "current": state["context"],
             "retrieved": state["retrieval"],
             "rules": state["rules"],
+            "limits_today": limits_today(state["context"], state["rules"]),
+            "previous_proposal": state.get("proposal"),
             "validation_errors": state.get("validation", {}).get("errors", []),
         }
         try:
@@ -175,12 +186,10 @@ def build_workflow(
                 )
                 error = None
             else:
-                proposal, error = (
-                    {},
-                    str(
-                        response.get("parsing_error", "Invalid structured model output")
-                    ),
-                )
+                # Keep readable JSON so the validator can name the exact problem.
+                proposal, error = readable_json(response.get("raw")), None
+                if not proposal:
+                    error = "the reply was not complete JSON; answer more briefly"
             return {
                 "proposal": proposal,
                 "error": error or "",
@@ -200,8 +209,7 @@ def build_workflow(
             state["proposal"], state["context"], state["retrieval"], state["rules"]
         )
         if state.get("error"):
-            validation["errors"].append(state["error"])
-            validation["valid"] = False
+            validation = {"valid": False, "errors": [state["error"]]}
         if validation["valid"]:
             result = {
                 "status": "awaiting_review",
@@ -277,7 +285,7 @@ def build_workflow(
                 current,
                 state["retrieval"],
                 rules,
-                allow_recorded_manager_reason=True,
+                manager_decision=True,
             )
             require(validation["valid"], "; ".join(validation["errors"]))
             return {

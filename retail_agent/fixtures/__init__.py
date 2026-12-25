@@ -1,1 +1,1 @@
-"""Synthetic retailer fixtures package."""
+"""Synthetic retail fixtures package."""

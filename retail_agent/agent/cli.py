@@ -1,8 +1,10 @@
-"""Start, inspect or resume the local LangGraph retailer agent."""
+"""Start, inspect or resume the local retail recommendation agent."""
 
 import argparse
 import json
 import re
+import sys
+import textwrap
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -13,6 +15,7 @@ from langgraph.types import Command
 from retail_agent.agent.resources import AgentResources
 from retail_agent.agent.workflow import build_workflow
 from retail_agent.common import ROOT, require, write_json
+from retail_agent.policy import describe_action
 
 
 def initial_state(product_id, thread_id):
@@ -40,7 +43,48 @@ def export_state(state, thread_id, runtime_dir, pending=()):
     return path
 
 
+def summary(state):
+    """The parts of a review a manager needs; the trace file has everything."""
+    now, result = state.get("context"), state.get("result")
+    if not now or not result:
+        return []
+    margin = 100 * (now["unit_price"] - now["unit_cost"]) / now["unit_price"]
+    lines = [
+        f"Today:     {now['product_id']} at INR {now['unit_price']:g} ({margin:.1f}% margin), "
+        f"{now['available_quantity']} in stock, {now['last_7d_units_sold']} sold last week"
+    ]
+    if now["batch_expiry_date"]:
+        lines.append(
+            f"           {now['expiring_batch_quantity']} units expire on {now['batch_expiry_date']}"
+        )
+    if result["status"] == "insufficient_evidence":
+        return [*lines, f"No recommendation: {result['reason']}"]
+    decision = result.get("final_decision") or result["recommendation"]
+    label = "Decided:  " if "final_decision" in result else "Recommend:"
+    lines.append(
+        f"{label} {describe_action(decision['action'], decision['parameters'])}"
+    )
+    money = result["validation"]["calculations"]
+    if money:
+        lines.append(
+            f"           new price INR {money['new_price']:g}, margin {money['gross_margin_pct']:.1f}%"
+        )
+    lines.append(f"Why:       {decision['explanation']}")
+    for match in result["supporting_episodes"]:
+        if match["episode_id"] in decision["supporting_episode_ids"]:
+            kind = match["source_type"].replace("_", " ")
+            lines.append(
+                f"Based on:  {match['episode_id']}, {kind} on {match['decision_date']}: "
+                f"{match['product_id']} {describe_action(match['action'], match['parameters'])}"
+            )
+    lines += [f"Note:      {text}" for text in result["validation"]["warnings"]]
+    return lines
+
+
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        # Model text can contain symbols an older Windows console cannot print.
+        sys.stdout.reconfigure(errors="replace")
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["start", "resume", "show"])
@@ -105,8 +149,8 @@ def main():
                 state, args.thread, args.runtime_dir, snapshot.next
             )
         print(f"{args.thread}: {state['status']}")
-        if state.get("result"):
-            print(json.dumps(state["result"], indent=2))
+        for line in summary(state):
+            print(textwrap.fill(line, width=88, subsequent_indent=" " * 11))
         if state.get("saved_episode_id"):
             print(
                 f"Saved manager decision as {state['saved_episode_id']}; outcome is unknown."
@@ -115,7 +159,10 @@ def main():
             print("Feedback errors: " + "; ".join(state["feedback_errors"]))
         if state.get("error") and state["status"] in {"failed", "stale_review"}:
             print(state["error"])
-        print(f"Trace: {trace_path}")
+        trace_path = trace_path.resolve()
+        if trace_path.is_relative_to(ROOT):
+            trace_path = trace_path.relative_to(ROOT)
+        print(f"Full details: {trace_path.as_posix()}")
         if state["status"] in {"failed", "stale_review"}:
             parser.exit(1)
     except (ValueError, OSError, KeyError) as error:

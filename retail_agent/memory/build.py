@@ -126,6 +126,10 @@ def main():
     )
     args = parser.parse_args()
     try:
+        require(
+            args.episodes.exists(),
+            f"{args.episodes} not found; run python -m retail_agent notes-extract first",
+        )
         records = json.loads(args.episodes.read_text(encoding="utf-8"))["records"]
         require(bool(records), "no episodes to import")
         graph = add_episodes(load_graph(args.graph), records)

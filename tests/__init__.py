@@ -1,1 +1,1 @@
-"""Offline regression tests for the synthetic retailer application."""
+"""Offline regression tests for the retail recommendation agent."""

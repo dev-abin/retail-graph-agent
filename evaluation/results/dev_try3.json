@@ -1,0 +1,368 @@
+{
+  "label": "dev_try3",
+  "model": {
+    "name": "mimo-v2.6:9b-q4_K_M",
+    "id": "cc58eacf0e3e",
+    "ollama": "0.40.15"
+  },
+  "scenarios_sha256": "9eeee323fbb3a3dca517f5e7d33956ea507b8da0892009f24c0053272758f0fb",
+  "prompt_sha256": "f6f38c6188c450c77cc0c84adbbd67483f2971a458b6f9dd2c948c5960a83562",
+  "summary": {
+    "dev": {
+      "agent": [
+        9,
+        10
+      ]
+    },
+    "dev/straightforward": {
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/old_numbers_do_not_fit": {
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/manager_corrections": {
+      "agent": [
+        1,
+        2
+      ]
+    },
+    "dev/past_results_disagree": {
+      "agent": [
+        1,
+        1
+      ]
+    },
+    "dev/not_enough_evidence": {
+      "agent": [
+        1,
+        1
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E01",
+            "E09",
+            "E03"
+          ],
+          "explanation": "B02 has 150 units, 9 days to expiry, and 4 units/day, so a short discount is the only action that can meaningfully reduce expiry waste; E01, E09, and E03 all used an 8% discount for 7 days. The discounted price stays above the 115 INR cost, satisfying the 20% minimum gross margin, and the action is within the 15% discount and 7-day duration limits.",
+          "repairs": 0,
+          "seconds": 10.68,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E06",
+            "E14",
+            "E02"
+          ],
+          "explanation": "A01 is a low-traffic, healthy-conversion product with 85 units of cover, so a limited sponsored_listing campaign fits the pattern of E06, E14, and E02. Budget stays at 1500 INR, below the 3000 INR ceiling, to keep the campaign controlled. Outcomes in those episodes did not establish causality, so this remains a measured test.",
+          "repairs": 0,
+          "seconds": 10.53,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E05"
+          ],
+          "explanation": "Episode E05 shows that expiry alone is not a reason to discount; at 6 units/day, the 42 units clear in seven days before the 11 days remaining to expiry. The 20% minimum gross margin is unaffected at the current 250 price, and no advertising or price action is warranted. Review after 3 days, as recorded in E05.",
+          "repairs": 0,
+          "seconds": 8.73,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            6.2
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 6.2,
+            "duration_days": 7
+          },
+          "cited": [
+            "E03",
+            "E01",
+            "E07"
+          ],
+          "explanation": "The batch expires in 12 days with 190 units at 4 units/day, so a short discount is the only action that can meaningfully reduce expiry risk; E03 used a 7-day discount under the same expiry-pressure context. The 6.2% figure is the today's ceiling for this product, and it keeps the discounted price above the 20% minimum gross margin. E01 and E07 show that modest discounts were the recorded response to similar BAT expiry pressure, though neither outcome establishes a causal effect.",
+          "repairs": 0,
+          "seconds": 10.85,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            100,
+            840
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 840.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "E16 shows that a low-traffic, healthy-conversion BAT product with ample stock is best served by a short sponsored-listing campaign; B02 matches that situation with 45 days of stock cover and 180 days to expiry. The budget is set to today's ceiling of ₹840 for 7 days, which stays within the ₹3,000 and 7-day policy limits. Review after 14 days, the maximum allowed, to reassess the next decision.",
+          "repairs": 1,
+          "seconds": 16.61,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Stock covers only three days at 3 units/day, so paid traffic would be served from insufficient inventory; E16 used keep_unchanged with a 3-day review under the same low-stock, healthy-conversion pattern. The 7-day advertising episodes E02 and E14 had 90 and 80 units available, so their traffic gains were not supported by today's 9-unit stock.",
+          "repairs": 0,
+          "seconds": 9.28,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer has agreed to take the entire batch on 2026-11-12, so discounting is unnecessary; E16 is a manager correction whose date has passed and whose reason still holds. The action stays within the keep_unchanged ceiling of 14 days, and the 4-day review is below that limit.",
+          "repairs": 0,
+          "seconds": 8.94,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer collects the entire batch on 2026-10-15, so a discount would not clear it; E16 is a manager correction whose date has passed, and its keep_unchanged decision is therefore the governing precedent. The current batch expires 2026-11-19 with 10 days to expiry and 120 units at 2 units/day, so no intervention is warranted today. Review after 5 days, within the 14-day review ceiling.",
+          "repairs": 0,
+          "seconds": 10.05,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "split": "dev",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E18"
+          ],
+          "explanation": "E18 shows that advertising added 310 visits but sold only 13 units, so the campaign did not pay for itself; the product is healthy at 9.29% conversion with 70 units of cover, so leave it unchanged and review after 7 days. The 7-day review is below the 14-day maximum and does not require a discount, price change, or additional advertising.",
+          "repairs": 0,
+          "seconds": 9.16,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "split": "dev",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.64,
+          "correct": true
+        }
+      }
+    }
+  ]
+}

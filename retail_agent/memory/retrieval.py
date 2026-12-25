@@ -217,6 +217,13 @@ def retrieve(graph, product_id, top_k=3, minimum_score=0.55):
                 "episode_id": decision["episode_id"],
                 "product_id": decision["product_id"],
                 "score": round(score, 6),
+                "decision_date": decision["decision_date"],
+                "source_type": (
+                    "manager_correction"
+                    if decision.get("manager_status", "correct") == "correct"
+                    and decision.get("memory_origin") == "manager_feedback"
+                    else "past_decision"
+                ),
                 "matched_context": current["context"],
                 "similarity_fields": list(SIMILARITY_FIELDS[current["context"]]),
                 "action": decision["action"],

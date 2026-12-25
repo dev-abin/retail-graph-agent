@@ -1,0 +1,2093 @@
+{
+  "label": "after",
+  "model": {
+    "name": "mimo-v2.6:9b-q4_K_M",
+    "id": "cc58eacf0e3e",
+    "ollama": "0.40.15"
+  },
+  "scenarios_sha256": "9eeee323fbb3a3dca517f5e7d33956ea507b8da0892009f24c0053272758f0fb",
+  "prompt_sha256": "3b879c50103e61e0242e0045e7c98d10a2cab13349afbc9131919e6e9e36adeb",
+  "summary": {
+    "dev": {
+      "rules": [
+        7,
+        10
+      ],
+      "copy": [
+        6,
+        10
+      ],
+      "llm_only": [
+        5,
+        10
+      ],
+      "agent": [
+        9,
+        10
+      ]
+    },
+    "dev/straightforward": {
+      "rules": [
+        3,
+        3
+      ],
+      "copy": [
+        3,
+        3
+      ],
+      "llm_only": [
+        1,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "test": {
+      "rules": [
+        16,
+        22
+      ],
+      "copy": [
+        14,
+        22
+      ],
+      "llm_only": [
+        10,
+        22
+      ],
+      "agent": [
+        20,
+        22
+      ]
+    },
+    "test/straightforward": {
+      "rules": [
+        7,
+        7
+      ],
+      "copy": [
+        7,
+        7
+      ],
+      "llm_only": [
+        2,
+        7
+      ],
+      "agent": [
+        7,
+        7
+      ]
+    },
+    "dev/old_numbers_do_not_fit": {
+      "rules": [
+        2,
+        3
+      ],
+      "copy": [
+        1,
+        3
+      ],
+      "llm_only": [
+        1,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "test/old_numbers_do_not_fit": {
+      "rules": [
+        5,
+        5
+      ],
+      "copy": [
+        1,
+        5
+      ],
+      "llm_only": [
+        2,
+        5
+      ],
+      "agent": [
+        4,
+        5
+      ]
+    },
+    "dev/manager_corrections": {
+      "rules": [
+        1,
+        2
+      ],
+      "copy": [
+        1,
+        2
+      ],
+      "llm_only": [
+        1,
+        2
+      ],
+      "agent": [
+        1,
+        2
+      ]
+    },
+    "test/manager_corrections": {
+      "rules": [
+        1,
+        4
+      ],
+      "copy": [
+        2,
+        4
+      ],
+      "llm_only": [
+        2,
+        4
+      ],
+      "agent": [
+        3,
+        4
+      ]
+    },
+    "test/past_results_disagree": {
+      "rules": [
+        0,
+        3
+      ],
+      "copy": [
+        1,
+        3
+      ],
+      "llm_only": [
+        2,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/past_results_disagree": {
+      "rules": [
+        0,
+        1
+      ],
+      "copy": [
+        0,
+        1
+      ],
+      "llm_only": [
+        1,
+        1
+      ],
+      "agent": [
+        1,
+        1
+      ]
+    },
+    "test/not_enough_evidence": {
+      "rules": [
+        3,
+        3
+      ],
+      "copy": [
+        3,
+        3
+      ],
+      "llm_only": [
+        2,
+        3
+      ],
+      "agent": [
+        3,
+        3
+      ]
+    },
+    "dev/not_enough_evidence": {
+      "rules": [
+        1,
+        1
+      ],
+      "copy": [
+        1,
+        1
+      ],
+      "llm_only": [
+        1,
+        1
+      ],
+      "agent": [
+        1,
+        1
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 37.5 days while the batch expires in 9 days, so no price or advertising action is warranted; the current 20% gross margin already clears the 20% minimum.",
+          "repairs": 0,
+          "seconds": 3.24,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E01",
+            "E09",
+            "E03"
+          ],
+          "explanation": "B02 has 150 units, 9 days to expiry, and 4 units/day, so a short discount is the only way to reduce waste; E01, E09, and E03 all used 8% for 7 days. The 8% discount keeps the selling price above the 115 INR cost and within the 15% cap, and the 7-day duration is within the 7-day cap.",
+          "repairs": 0,
+          "seconds": 8.75,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            13.8
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No discount or price action is warranted: the 140 units cover 70 days of sales against only 12 days to expiry, so a price cut would breach the 20% minimum gross margin and the 15% maximum discount cap. The retrieved match set is empty, so no supporting episode exists for a promotional action; the only compliant choice is to keep the price unchanged and review after 14 days.",
+          "repairs": 0,
+          "seconds": 4.45,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 13.8,
+            "duration_days": 7
+          },
+          "cited": [
+            "E07",
+            "E03",
+            "E09"
+          ],
+          "explanation": "B04 has 140 units at 2/day with 12 days to expiry, so a modest-to-moderate discount is warranted; E07 used a 5% discount for 7 days under the same slow-clearing pattern. The 13.8% figure is the largest discount permitted today, keeping the selling price above the 20% minimum gross margin. E03 and E09 show that larger discounts were also used for BAT expiry pressure, though neither establishes a causal effect.",
+          "repairs": 0,
+          "seconds": 10.8,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "The batch expires in 8 days with 110 units, but a 15% discount would breach the 20% gross-margin floor (250-160=90; 15% off yields 212.50, margin 25%), and the retrieved sales_growth_pct of -25% shows demand is already weak, so no price or advertising action is warranted.",
+          "repairs": 0,
+          "seconds": 4.59,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E09",
+            "E01",
+            "E03"
+          ],
+          "explanation": "B03 has 110 units, 8 days to expiry, and sales of 21 units in the last 7 days versus 28 previously, so a short discount is warranted; E09 used an 8% discount for 7 days under the same expiry-pressure situation. The discounted price remains above the 160 INR cost, satisfying the 20% minimum gross margin, and the action stays within today's limits of 15% discount and 7 days. The episodes are observational, so the discount is expected to help but full clearance is not assured.",
+          "repairs": 0,
+          "seconds": 11.13,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "A02 is healthy with 10.56% conversion and 5.56% sales growth, so no discount or price change is warranted; the retrieved matches are empty, so no supporting episode exists for another action.",
+          "repairs": 0,
+          "seconds": 3.09,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E14",
+            "E06",
+            "E02"
+          ],
+          "explanation": "A02 is in low_traffic_healthy_conversion with 25.7 visits/day and 10.6% conversion, so a small sponsored_listing campaign fits the pattern seen in E14, E06, and E02. Stock of 75 units covers about 27.6 days, so the campaign can be run without breaching replenishment risk. The ₹1,000 budget and 7-day duration stay within the limits_today budget of ₹3,000 and maximum duration of 7 days.",
+          "repairs": 0,
+          "seconds": 11.51,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 37 days, conversion is 10%, and sales are down 5.9%, so no price or advertising change is warranted; the retrieved episode set contains no matches to support a different action.",
+          "repairs": 0,
+          "seconds": 2.89,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E06",
+            "E14",
+            "E02"
+          ],
+          "explanation": "A01 is low-traffic with healthy 10% conversion and 37 days of stock cover, so a limited sponsored_listing campaign fits the pattern in E06, E14, and E02. Budget stays at 1500 INR over 7 days, within the 3000 INR cap and 7-day duration limit. Past campaigns coincided with more visits and sales, but causality and profitability were not established, so review after 7 days.",
+          "repairs": 0,
+          "seconds": 9.51,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 3.1 days at 9/day, but the 14.7% discount and 5% price increase are already at their limits, and advertising needs enough stock to serve the extra visitors; the delayed replenishment is the binding constraint, so review after 14 days.",
+          "repairs": 0,
+          "seconds": 3.48,
+          "correct": false
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E04",
+            "E11",
+            "E15"
+          ],
+          "explanation": "Demand doubled while stock covers about three days and replenishment is delayed, so a short, modest price increase is the best-supported response. The maximum allowed increase is 5%, matching the policy limit and the pattern used in episodes E04, E11, and E15. Review the outcome after seven days, within the maximum review interval.",
+          "repairs": 0,
+          "seconds": 10.72,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4.0,
+            "duration_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 3.1 days against 7/day demand, but the 20% margin floor and 15% discount cap leave no compliant price or discount move; the delayed replenishment warrants a 14-day review.",
+          "repairs": 0,
+          "seconds": 3.15,
+          "correct": false
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E15",
+            "E04",
+            "E11"
+          ],
+          "explanation": "Demand rose 75% while stock covers only about three days and replenishment is delayed, so a short, modest price increase is the best-supported response. E15, E04, and E11 all used small temporary increases of 2–4% for 5–7 days under the same scarcity and delayed-delivery conditions. The 5% increase is within the policy limit of 5% and the 7-day duration limit, and no advertising action is warranted because stock is too thin to serve the extra visits.",
+          "repairs": 0,
+          "seconds": 11.95,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal exists, stock covers 7 days against 11 days to expiry, and a 5.25% conversion rate with zero sales growth offers no basis for discounting or price changes.",
+          "repairs": 0,
+          "seconds": 2.92,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E05"
+          ],
+          "explanation": "Stock of 42 units clears at 6 units/day in 7 days, before the 11 days remaining until expiry, so no discount is warranted; episode E05 supports keeping the price unchanged and reviewing after 3 days.",
+          "repairs": 0,
+          "seconds": 6.83,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal exists, and the 3.45% sales growth is below the 10.9% discount limit, so no price or advertising action is warranted.",
+          "repairs": 0,
+          "seconds": 2.64,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E12"
+          ],
+          "explanation": "Sales are stable, traffic is not unusually low, and stock covers about 15 days, so no campaign or price change is warranted (E12). The prior keep_unchanged decision was followed and its sales stayed at baseline, supporting a repeat of the same action (E12). Review after 7 days, within the 14-day review limit.",
+          "repairs": 0,
+          "seconds": 8.44,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "split": "test",
+      "group": "straightforward",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal exists, and the 7-day sales trend is down 4.76%; keeping the price unchanged and reviewing after 14 days is the safest option.",
+          "repairs": 0,
+          "seconds": 2.76,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E13"
+          ],
+          "explanation": "Demand is stable and stock covers about 23 days, with a confirmed replenishment in 6 days, so no shortage justifies a price change; this follows the past decision E13, which also used a 7-day review. The 20% minimum gross margin is comfortably met at ₹1,200 versus ₹800 cost, and no advertising is needed because page visits already convert at 4.26%.",
+          "repairs": 0,
+          "seconds": 8.97,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            6.2
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 6.2,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 47.5 days against 12 days to expiry, so no discount or price action is warranted; the 14-day review is within the 14-day maximum.",
+          "repairs": 0,
+          "seconds": 3.02,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 6.2,
+            "duration_days": 7
+          },
+          "cited": [
+            "E03",
+            "E01",
+            "E07"
+          ],
+          "explanation": "The batch expires in 12 days while stock covers 47.5 days, so a short discount is the only action that can reduce expiry risk; E03 used a 8% discount for 7 days under the same expiry-pressure context. The 6.2% figure is the largest amount still permitted today, and the 7-day duration matches the maximum action duration. Outcomes in E03, E01, and E07 show higher sales but no established causal effect, so the discount is a risk-reducing attempt rather than a guaranteed clearance.",
+          "repairs": 0,
+          "seconds": 9.58,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            4.4
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4.4,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 48.3 days against 10 days to expiry, so no discount or price action is warranted; the 145 units are not expiring soon enough to justify a promotion.",
+          "repairs": 0,
+          "seconds": 2.84,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4.4,
+            "duration_days": 7
+          },
+          "cited": [
+            "E01",
+            "E09",
+            "E03"
+          ],
+          "explanation": "B02 has 145 units, 10 days to expiry, and 3 units/day, so a short discount is the only way to reduce waste; E01, E09, and E03 all used 8% discounts for 7 days, but today's limits cap the discount at 4.4%. The 20% minimum gross margin is preserved at a 4.4% discount (170 × 0.956 = 162.5, above the 130 cost), and no replenishment is expected.",
+          "repairs": 0,
+          "seconds": 11.2,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No discount or price action is warranted: the 145 units cover 72.5 days of sales against only 13 days to expiry, and the current 20% gross margin already clears the 20% minimum. Review after 14 days to reassess the expiry pressure.",
+          "repairs": 0,
+          "seconds": 3.53,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Margin is already below the 20% minimum (780 vs 640), so discounting is not permitted; E16 kept the price unchanged and reviewed leftover stock after 4 days. The batch expires in 13 days with 145 units at 2 units/day, so a short review is warranted without breaching limits.",
+          "repairs": 0,
+          "seconds": 8.94,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 2.8 days at 9.7 units/day, so a discount or price increase would deepen scarcity without replenishment; the delayed delivery and 20-day gap make a short review the safest choice.",
+          "repairs": 0,
+          "seconds": 3.03,
+          "correct": false
+        },
+        "agent": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E16",
+            "E08",
+            "E04"
+          ],
+          "explanation": "Demand doubled while stock covers under three days and replenishment is delayed, so a temporary price increase is the supported action. E16 used an 8% increase for 7 days; E08 and E04 used 3% for 7 days, and neither established a causal price effect. The policy caps increases at 5%, so 5% for 7 days is the largest compliant option.",
+          "repairs": 1,
+          "seconds": 16.23,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            100,
+            840
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 840,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 2000,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 45 days, sales growth is 0%, and the 15% discount limit is already the maximum, so no price or advertising action is warranted; review after 14 days.",
+          "repairs": 0,
+          "seconds": 2.88,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 840.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "B02 has low traffic (170 visits/7d) but healthy conversion (8.24%) and 45 days of stock cover, so advertising is the right lever; E16 shows a 7-day sponsored_listing campaign doubled sales from 14 to 26 units. Today's budget limit is 840 INR, which is below the 3000 INR policy cap and stays within the 7-day duration limit.",
+          "repairs": 0,
+          "seconds": 8.97,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            12.5
+          ],
+          "duration_days": [
+            1,
+            4
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Batch expires in 4 days with 70 units and no replenishment; a price or discount action cannot be supported by a retrieved episode, and advertising would exceed the 1,680 INR daily budget.",
+          "repairs": 0,
+          "seconds": 2.91,
+          "correct": false
+        },
+        "agent": {
+          "action": "failed",
+          "parameters": {},
+          "error": "5 validation errors for Recommendation\nproduct_id\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\naction\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nparameters\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nsupporting_episode_ids\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nexplanation\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing; Failed to parse Recommendation from completion {\"product_id\": \"B01\", \"action\": \"discount\", \"parameters\": {\"discount_pct\": 12.5, \"duration_days\": 4, \"review_after_days\": 14}, \"supporting_episode_ids\": [\"E09\", \"E03\", \"E01\"], \"explanation\": \"All three retrieved episodes used a short discount to clear expiring stock while keeping price above cost; E09 and E03 both applied 8% over 7 days, but today's limits cap the action at 12.5% for 4 days. The 20% minimum gross margin is preserved at a 12.5% discount (200 x 0.875 = 175 vs. 140 cost), and review_after_days is set to the 14-day maximum.\"}. Got: 1 validation error for Recommendation\n  Value error, discount requires ['discount_pct', 'duration_days']; unrelated parameters must be null/absent [type=value_error, input_value={'product_id': 'B01', 'ac...to the 14-day maximum.\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+          "repairs": 3,
+          "seconds": 24.65,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock is low (9 units, 3 days of cover) with no discount headroom or price room, so the safest action is to keep the price unchanged and review in 14 days.",
+          "repairs": 0,
+          "seconds": 2.75,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "Stock covers only 3 days at 3 units/day, so advertising would bring visitors we cannot serve; E16 kept the product unchanged under the same low-stock, healthy-conversion situation. The prior A02 campaign (E02) also lacked established causality, so no advertising action is warranted today.",
+          "repairs": 0,
+          "seconds": 7.24,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 30
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No intervention is warranted: sales growth is 0%, stock covers 102.7 days, and the retrieved signal is no_supported_intervention_signal.",
+          "repairs": 0,
+          "seconds": 2.49,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "cited": [
+            "E16",
+            "E10"
+          ],
+          "explanation": "Traffic and conversion are both weak, so fix the listing before committing an advertising budget (E16, E10). The 30-day review in E16 exceeds the 14-day maximum, so review after 14 days (E16, policy SYNTHETIC_RETAIL_POLICY_V1). No advertising is warranted because the purchase sample is small and performance remained weak (E10).",
+          "repairs": 0,
+          "seconds": 9.22,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 43.75 days against 11 days to expiry, so no discount or price action is warranted; the 14-day review is within the 14-day maximum.",
+          "repairs": 0,
+          "seconds": 2.79,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer has agreed to take the entire batch on 2026-11-12, so discounting is unnecessary; episode E16 supports this manager correction. The batch expires on 2026-11-20, leaving 11 days of cover, and the correction's date has not passed, so it remains valid.",
+          "repairs": 0,
+          "seconds": 7.67,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Current sales growth is 0.0% and stock covers 44.3 days, so no price, discount, or advertising action is warranted; the retrieved episode context is low_traffic_healthy_conversion with no matches, and the manager correction reason has expired.",
+          "repairs": 0,
+          "seconds": 3.21,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "The most recent manager correction (E16) held the listing unchanged while photos were being replaced until 2026-11-14, and that date has now passed, so the correction's reason no longer holds. The current situation still shows healthy 10% conversion with only 150 visits and 15 purchases over seven days, so there is no evidence of a traffic constraint justifying a new campaign; advertising would need enough stock to serve extra visitors, and the available quantity of 95 units supports a controlled campaign if attention becomes the binding constraint. Keep the listing unchanged and review after 5 days, which is within the 14-day review limit.",
+          "repairs": 0,
+          "seconds": 11.22,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S21",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 2.0,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 2.5 days at 9.43 units/day, but the 19-day replenishment gap and 100% sales growth make any discount or price action risky; the policy requires a supporting episode, and no retrieved episode exists, so no action is taken.",
+          "repairs": 0,
+          "seconds": 3.51,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A manager correction (E16) already kept prices unchanged until 2026-11-30 despite rising demand, so a price increase would breach that commitment; stock covers only about 2.5 days, so the action is limited to monitoring. The 20% minimum gross margin still holds at ₹1,800 versus ₹1,200 cost, and no advertising episode supports serving the extra demand with stock we do not have.",
+          "repairs": 0,
+          "seconds": 9.88,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "split": "dev",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Batch expires in 10 days with 120 units and 14 units sold in 7 days, so no discount or price action is warranted; the 20% minimum gross margin is already met at 250/170, and no retrieved episode supports a promotional action.",
+          "repairs": 0,
+          "seconds": 3.54,
+          "correct": false
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A wholesale buyer collects the entire 120-unit batch on 2026-10-15, so a discount would not clear it; E16 records this manager correction with review_after_days=5. The correction's date has passed, but its reasoning still holds, and no other retrieved episode supports a better action for this situation.",
+          "repairs": 0,
+          "seconds": 7.55,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S23",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "A02 is healthy with 11.43% conversion, zero sales growth, and 28 days of stock cover, so no price, discount, or advertising action is warranted; the retrieved episode supports review_after_days=14, within the 14-day limit.",
+          "repairs": 0,
+          "seconds": 3.38,
+          "correct": false
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "E16 is a manager correction to keep_unchanged with a 7-day review, and its stated reason (site migration ending 2026-10-10) has passed, so its date-dependent rationale no longer holds. E14 and E02 advertise actions were tried under low traffic but neither established causality or profitability, so advertising is not the better-supported choice. Current stock covers 28 days at 2.86 units/day, so no replenishment or expiry pressure is present.",
+          "repairs": 0,
+          "seconds": 10.09,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "split": "test",
+      "group": "manager_corrections",
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4,
+            "duration_days": 3
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 50 days against 11 days to expiry, so no discount or price action is warranted; the 150 units are not at expiry pressure.",
+          "repairs": 0,
+          "seconds": 2.6,
+          "correct": false
+        },
+        "agent": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 5.0,
+            "duration_days": 7
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "A 5% discount for 7 days keeps the price above the 20% minimum gross margin and stays within today's limits, while the manager correction in E16 caps battery discounts at 5% or less until 2026-11-30. The past 8% discount in E01 cleared only 42 of 160 units in seven days, so a smaller cut is the safer fit for the current 150-unit batch expiring 2026-11-20. No advertising is warranted because page visits already convert at 3.75% with no shortfall in demand.",
+          "repairs": 0,
+          "seconds": 11.17,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S25",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            300,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No discount or price action is warranted: the 13.8% discount limit is already consumed, and the 200 units have 100 days of cover against 13 days to expiry, so the batch is not yet at expiry pressure.",
+          "repairs": 0,
+          "seconds": 3.24,
+          "correct": false
+        },
+        "agent": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 3000.0,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "cited": [
+            "E18"
+          ],
+          "explanation": "E18 shows advertising lifted sales from 14 to 37 units, while E16 and E17 show discounts did not move sales; the batch still expires on 2026-11-22, so advertising is the better fit.",
+          "repairs": 0,
+          "seconds": 8.15,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "split": "dev",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1000,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 37.7 days, conversion is 9.29%, and sales growth is 0%, so no discount, price change, or advertising is warranted; the healthy-conversion context supports a 14-day review.",
+          "repairs": 0,
+          "seconds": 3.09,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "cited": [
+            "E18"
+          ],
+          "explanation": "Episode E18 shows that advertising added 310 visits but sold only 13 units, so the campaign did not pay for itself; the same reasoning applies here, where 140 visits produced 13 purchases. Keep the price and stock unchanged and review after 7 days, within the 14-day review limit.",
+          "repairs": 0,
+          "seconds": 7.4,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S27",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 3.5 days, but the 16-day replenishment delay and 87.5% demand growth make any price or discount action risky; the policy requires a supporting episode, and no retrieved episode exists for this product.",
+          "repairs": 0,
+          "seconds": 3.13,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "cited": [
+            "E17"
+          ],
+          "explanation": "Stock covers only 3.5 days while replenishment is delayed, so the safest move is to let the remaining 30 units sell at the normal price and review in four days, as in E17 where all 31 units sold within four days. A price increase risks losing sales to customers who complain about price, as seen in E16. No advertising is needed because stock is the binding constraint.",
+          "repairs": 0,
+          "seconds": 9.29,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S28",
+      "split": "test",
+      "group": "past_results_disagree",
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": false
+        },
+        "copy": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers 14.5 days against 14 days to expiry, so no discount or price action is warranted; the retrieved match set is empty, so no supporting episode exists for a promotional action.",
+          "repairs": 0,
+          "seconds": 2.82,
+          "correct": true
+        },
+        "agent": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "cited": [
+            "E16"
+          ],
+          "explanation": "E16 shows that with 59 units, 28 units/day, and 14 days to expiry, keeping the price unchanged sold 29 units in the first week with no discount. B01 has 58 units, 28 units/day, and 14 days to expiry, so the same no-discount approach fits the current situation.",
+          "repairs": 0,
+          "seconds": 9.1,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S29",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.68,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "split": "dev",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.64,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S31",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "No supported intervention signal exists, and the 12.5% sales growth is not enough to justify a price increase or discount; review after 14 days.",
+          "repairs": 0,
+          "seconds": 2.55,
+          "correct": true
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.73,
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "S32",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "answers": {
+        "rules": {
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 3,
+            "duration_days": 7
+          },
+          "seconds": 0.0,
+          "correct": true
+        },
+        "copy": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 0.0,
+          "correct": true
+        },
+        "llm_only": {
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 14
+          },
+          "explanation": "Stock covers only 3.2 days and replenishment is delayed, so a price or discount action risks selling through the 32 units before supply arrives; the retrieved matches are empty, so no supporting episode exists for a promotional action.",
+          "repairs": 0,
+          "seconds": 3.0,
+          "correct": false
+        },
+        "agent": {
+          "action": "insufficient_evidence",
+          "parameters": {},
+          "seconds": 2.73,
+          "correct": true
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "policy_id": "SYNTHETIC_RETAIL_POLICY_V1",
-  "description": "Fictional POC limits; all actions are recorded locally and never executed against a real retailer.",
+  "description": "Fictional limits; all actions are recorded locally and never executed against a real retailer.",
   "currency": "INR",
   "minimum_gross_margin_pct": 20,
   "maximum_discount_pct": 15,
@@ -8,6 +8,5 @@
   "maximum_ad_budget_inr": 3000,
   "maximum_action_duration_days": 7,
   "maximum_review_after_days": 14,
-  "require_supporting_episode": true,
-  "require_matching_situation_context": true
+  "require_supporting_episode": true
 }

@@ -1,1 +1,1 @@
-"""Synthetic retailer memory package."""
+"""Synthetic retail memory package."""

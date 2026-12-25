@@ -1,155 +1,94 @@
-# LangGraph retailer agent
+# How the agent works
 
-One tool-using Ollama agent reviews the synthetic retailer data. LangGraph
-controls the workflow; NetworkX remains the business/episode graph.
+A closer look at the workflow, limits and saved files. Start with the
+[README](README.md) for setup. Commands assume the virtual environment is active.
 
-Complete the [setup and graph/memory pipeline](README.md) before running reviews.
-This guide covers workflow behavior and local persistence. Agent commands need
-Ollama running with the tool-capable model configured in `.env`.
+## A review, step by step
 
-## Start, pause and resume
+LangGraph runs these steps and saves its state after each one, so a review can
+stop and continue in another process.
+
+1. **Gather evidence.** The model calls three read-only tools: today's facts for the
+   product, similar past decisions and the business rules. All three must succeed,
+   within six rounds.
+2. **Check there is evidence.** With missing data or no comparable decision, the
+   review ends here and says why. Product `A04` shows this.
+3. **Draft.** The model picks an action, amounts and the past decisions it relies on.
+   Code supplies the largest amounts allowed today, whether dates in a past reason
+   have passed and which decisions were manager corrections.
+4. **Validate.** Python checks the draft against the limits below. A rejected draft
+   goes back with the exact error, at most twice, and then the review fails.
+5. **Ask the manager.** The review pauses until someone accepts, corrects or rejects.
+6. **Check the answer.** Invalid feedback can be resubmitted, up to three attempts in
+   total. If prices, stock or rules changed during the pause, a new review is needed.
+7. **Save.** Accepted and corrected decisions become evidence for later reviews.
+   Rejected ones stay in the review's own record only.
+
+## Commands
 
 ```powershell
-# A new thread performs real model/tool calls and pauses for manager feedback.
-.\.venv\Scripts\python.exe -m retail_agent agent start --product B01 --thread my-review
-
-# Inspect persisted state, including after restarting the process.
-.\.venv\Scripts\python.exe -m retail_agent agent show --thread my-review
-
-# Simulate a manager correction: five percent off for three days.
-.\.venv\Scripts\python.exe -m retail_agent agent resume --thread my-review --feedback examples/correct_b01.json
-
-# A new run can retrieve the committed correction.
-.\.venv\Scripts\python.exe -m retail_agent agent start --product B01 --thread later-review
+python -m retail_agent agent start --product B01 --thread my-review
+python -m retail_agent agent show --thread my-review
+python -m retail_agent agent resume --thread my-review --feedback examples/correct_b01.json
 ```
 
-`examples/accept.json` and `examples/reject.json` demonstrate the other review
-responses. These files are explicitly synthetic demonstration feedback. In a
-normal review, supply your own JSON with the manager's actual input. The
-application does not invent acceptance or a manager explanation.
+`--thread` names a review. Use the same name to continue it and a new one to start
+another. `examples/` has sample files for accepting, correcting and rejecting. If a
+review stopped because of an error, `resume` without `--feedback` retries it.
 
-Reuse the same thread ID to resume; use a new ID for a new review. Invalid
-feedback returns to the review interrupt with errors, up to three attempts.
-Rejected proposals remain in the workflow audit trail and do not become
-approved episodes. A completed thread cannot be overwritten with a new start.
-If execution failed after a checkpoint, `resume --thread ID` without a feedback
-file retries pending execution; a manager-review pause still requires feedback.
+## Limits
 
-## Workflow
+Set in [business_rules.json](config/business_rules.json) and enforced in
+[policy.py](retail_agent/policy.py).
 
-1. **Agent/tool loop:** the model requests `get_product_context`,
-   `retrieve_similar_decisions` and `get_business_rules`. The dispatcher executes
-   our existing Python functions. All three must succeed before drafting; tool
-   requests are scoped to the reviewed product. Maximum six model/tool rounds.
-2. **Evidence gate:** missing comparable evidence returns an explanation and
-   facts. A04 ends here without a recommendation or review interrupt.
-3. **Structured proposal:** the same model chooses action, parameters and episode
-   citations using the gathered evidence. It does not follow a programmed action
-   lookup or use expected answers as input.
-4. **Mandatory validation node:** Python validates the schema, action parameters,
-   cited retrieved episodes, situation support and financial limits. An invalid
-   proposal gets at most two repairs, then fails without a recommendation being
-   approved. The model cannot choose to skip this node.
-5. **Manager interrupt:** LangGraph checkpoints state and exposes the validated
-   recommendation. `Command(resume=...)` supplies acceptance, correction or
-   rejection in a later invocation.
-6. **Feedback validation:** corrections use the same rules and evidence/context
-   checks. Changed business facts or policies make the review stale and require
-   a new review. The policy is not bypassed by manager feedback in this baseline.
-7. **Durable save:** accepted/corrected decisions are journaled transactionally,
-   then projected into NetworkX. The proposal and manager's final action are kept
-   separately, with the original situation, manager identity, explanation and
-   recording timestamp. Outcome remains unknown.
-
-Saving the local accepted/corrected decision is the simulated execution.
-
-## Policy and evidence
-
-`config/business_rules.json` contains explicitly fictional limits:
-
-| Constraint | Limit |
-|---|---:|
-| Minimum resulting gross margin for a price change | 20% |
-| Maximum discount | 15% |
-| Maximum price increase | 5% |
-| Maximum total advertising budget | INR 3000 |
-| Maximum active action duration | 7 days |
-| Maximum unchanged-strategy review interval | 14 days |
-
-Active actions require available stock and a compatible current situation. A
-cited retrieved episode must support the chosen action. These are baseline
-evidence constraints, not claims that a historical action is always optimal.
-
-Python uses Decimal arithmetic, rounds the new selling price to two decimals,
-and checks `(new_price - cost) / new_price * 100` against the margin limit.
-Numeric facts, features, prices and margins are attached separately from the
-model's qualitative explanation. Digit/percentage claims in the explanation
-are rejected; product and episode IDs are allowed. This prevents the model's
-arithmetic from being presented as validated financial evidence. It is not a
-general semantic verifier for arbitrary prose, which still receives human review.
-Recorded manager explanations are preserved as attributed human input and may
-contain numbers; the model-only prose restriction does not rewrite or reject
-those remarks. The corrected action still receives every financial/policy check.
-
-For B01, the example five percent manager correction gives INR 190 and 26.3158%
-gross margin. The current catalog price remains INR 200; execution is simulated.
-
-## Two kinds of persistence
-
-| File under `artifacts/agent/` | Purpose |
+| Limit | Value |
 |---|---|
-| `checkpoints.sqlite` | Per-thread LangGraph state, messages, tool results, retries and manager-review cursor |
-| `episodes.sqlite` | Durable accepted/corrected decision journal; one committed episode per review thread |
-| `memory_graph.json` | NetworkX graph projection containing current business facts, seed notes and committed feedback |
-| `traces/THREAD.json` | Inspectable workflow state, tool results, proposals and validation results |
+| Lowest gross margin after a price change | 20% |
+| Largest discount | 15% |
+| Largest price increase | 5% |
+| Largest ad budget | INR 3000, or one week's gross profit if lower |
+| Longest action | 7 days, or days to expiry for a discount if fewer |
+| Longest wait before reviewing again | 14 days |
 
-Checkpointing is not the same as writing long-term episodic memory. A paused or
-rejected proposal creates no approved episode. A unique thread constraint makes
-the journal write idempotent if a save is replayed after a crash. Connections are
-closed explicitly, including on Windows. The journal is committed before graph
-projection: projection can be rebuilt if interrupted.
+- Discounts, ads and price increases need stock on hand.
+- The model must cite a similar past decision that used the same action. A manager
+  may choose any action, and later reviews can then cite it.
+- Limits apply to managers too.
+- The model's explanation is not checked for truth. If it contains digits, the
+  output adds a note, and the manager should read it with care.
 
-The agent rebuilds its view from `knowledge_graph.json`, the extracted seed
-episodes and its feedback journal at each new invocation. `memory-build` also
-replays the default journal if it exists. For a different journal, pass
-`--feedback-db PATH`. This keeps corrections across seed/business graph rebuilds.
-Runtime retrieval still queries NetworkX; the journal is durable input to that
-graph, not a separate vector/episode retrieval service. Preserve the SQLite files
-to preserve local state; they are ignored by Git.
+## How similar decisions are found
 
-The dataset reference date stays 2026-11-09. A committed correction on that
-simulated business date is eligible in a subsequent run on the same snapshot.
-Its actual UTC recording timestamp is preserved separately. Uncommitted
-proposals and future-dated decisions remain ineligible. Updating CSVs requires
-rebuilding the business graph before reviewing the new snapshot.
+[retrieval.py](retail_agent/memory/retrieval.py) puts each product in one situation:
+stock about to expire, few visitors but good conversion, rising demand with a late
+delivery, or nothing needing action. It then ranks past decisions from the same
+category and situation by how close their numbers are, and returns the top three.
+Past actions and results do not affect the ranking.
 
-## Verification
+## Saved files
 
-```powershell
-# Deterministic regression tests with explicitly labeled fake model responses.
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Everything is under `artifacts/`, which Git ignores.
 
-# Live local-model scenarios, simulated manager correction and later recall.
-.\.venv\Scripts\python.exe -m retail_agent agent-verify --live
-```
+| File in `artifacts/agent/` | Holds |
+|---|---|
+| `checkpoints.sqlite` | The state of each review, so it can continue later |
+| `episodes.sqlite` | Accepted and corrected decisions, one per review |
+| `memory_graph.json` | The graph with those decisions added |
+| `traces/NAME.json` | Every tool result, draft and check in a review |
 
-The live demo uses `artifacts/agent_demo/`, separate from normal agent state.
-It reuses completed checkpoints when rerun; use another `--runtime-dir` to run a
-fresh demonstration. It checks B01 discount, A01 advertising, F01 price increase,
-B03 unchanged and A04 insufficient evidence. It also resumes review, saves a
-synthetic manager correction, reloads/rebuilds memory and checks that a later
-actual agent response cites the new episode. Results are in
-`artifacts/agent_demo/verification.json`, with per-thread traces alongside it.
-Unit tests separately cover policy rejection, invalid-feedback retry, rejected
-decisions, idempotent saves, stale data, bounded repairs and wrong-product tools.
+`episodes.sqlite` is the lasting record. The graph is rebuilt from it each time, so
+corrections survive when the graph or notes are rebuilt. Saving twice after a crash
+does not create a duplicate.
 
-`memory-verify` checks the fixed 15-note extraction/retrieval baseline on a
-seed-only view. Its authored labels describe the original notes; `agent-verify`
-checks evolving feedback.
+Today is fixed at 2026-11-09 to match the data. After editing the CSV files, run
+`graph-build` again.
 
-This is a single-user local POC. SQLite provides workflow/journal persistence;
-the implementation is not designed as a concurrent multi-user service. It uses
-curated synthetic scenarios and heuristic retrieval. It does not update model
-weights. Automated outcome attachment, real business execution and a production
-UI remain outside this implementation.
+## Checks that use the model
 
+- `python -m retail_agent agent-verify --live` reviews five products, saves a
+  correction and confirms that a later review cites it. It reuses finished reviews,
+  so pass a new `--runtime-dir` to start fresh.
+- `python -m retail_agent memory-verify` compares the extracted notes with
+  hand-written answers.
+- `python -m retail_agent.evaluation.compare --label my_run` repeats the comparison
+  in [RESULTS.md](evaluation/RESULTS.md).

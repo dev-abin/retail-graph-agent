@@ -167,7 +167,7 @@ def read_sources(data_dir):
 
 
 def validate_nodes(nodes):
-    """Enforce this POC's single-snapshot, complete daily-series contract."""
+    """Enforce the single-snapshot, complete daily-series contract."""
     snapshots = {
         n["properties"]["snapshot_date"]
         for n in nodes.values()

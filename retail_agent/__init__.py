@@ -1,1 +1,1 @@
-"""Synthetic retailer application package."""
+"""Synthetic retail recommendation agent package."""

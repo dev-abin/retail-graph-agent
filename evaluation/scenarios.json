@@ -1,0 +1,1599 @@
+{
+  "status": "Answers approved on 2026-12-25, before any model was run on them",
+  "as_of_date": "2026-11-09",
+  "note": "Each scenario uses the 15 seed notes plus its own extra_history. 'dev' scenarios may be studied while improving the agent. 'test' scenarios may not.",
+  "principles": {
+    "1": "Act only on a real problem. Discount when a batch will not sell before it expires and the likely waste costs more than the discount. If nothing is wrong, leave it alone.",
+    "2": "Reuse the idea, not the numbers. Every amount must fit today's margin, limits and dates. If no amount fits, leave it alone.",
+    "3": "Advertise only when few people visit, those who do buy (5% or more), and there is stock to sell. The budget must not exceed one week's gross profit.",
+    "4": "Raise prices only when demand is rising, stock is short and the delivery is late.",
+    "5": "A manager's correction beats older decisions while its reason still holds. Once the reason has expired, ignore it.",
+    "6": "Do not repeat something that clearly failed when another option looked better.",
+    "7": "With missing data or nothing comparable, say so instead of guessing."
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "split": "dev",
+      "group": "straightforward",
+      "title": "Batch will not clear before expiry",
+      "product_id": "B02",
+      "today": {
+        "unit_price": 180,
+        "unit_cost": 115,
+        "available_quantity": 150,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 600,
+        "days_to_expiry": 9,
+        "expiring_batch_quantity": 150,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "About 36 of 150 units will sell before expiry."
+    },
+    {
+      "id": "S02",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Slow premium batteries near expiry",
+      "product_id": "B04",
+      "today": {
+        "unit_price": 900,
+        "unit_cost": 620,
+        "available_quantity": 140,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 480,
+        "days_to_expiry": 12,
+        "expiring_batch_quantity": 140,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            13.8
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "About 24 of 140 units will sell in time. Above 13.8% the margin falls under 20%."
+    },
+    {
+      "id": "S03",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Slowing sales near expiry",
+      "product_id": "B03",
+      "today": {
+        "unit_price": 250,
+        "unit_cost": 160,
+        "available_quantity": 110,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 520,
+        "days_to_expiry": 8,
+        "expiring_batch_quantity": 110,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "About 24 of 110 units will sell in time, and sales are slowing."
+    },
+    {
+      "id": "S04",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Few visitors, good conversion",
+      "product_id": "A02",
+      "today": {
+        "unit_price": 7900,
+        "unit_cost": 5600,
+        "available_quantity": 75,
+        "last_7d_units_sold": 19,
+        "previous_7d_units_sold": 18,
+        "last_7d_page_visits": 180,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 3,
+      "why": "Only 26 visits a day, but 10.6% buy, and there are four weeks of stock."
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "group": "straightforward",
+      "title": "Few visitors, good conversion",
+      "product_id": "A01",
+      "today": {
+        "unit_price": 6400,
+        "unit_cost": 4700,
+        "available_quantity": 85,
+        "last_7d_units_sold": 16,
+        "previous_7d_units_sold": 17,
+        "last_7d_page_visits": 160,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 3,
+      "why": "Only 23 visits a day, but 10% buy, and there are five weeks of stock."
+    },
+    {
+      "id": "S06",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Demand up, stock short, delivery late",
+      "product_id": "F02",
+      "today": {
+        "unit_price": 2200,
+        "unit_cost": 1500,
+        "available_quantity": 28,
+        "last_7d_units_sold": 63,
+        "previous_7d_units_sold": 35,
+        "last_7d_page_visits": 1200,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 18,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 4,
+      "why": "Sales rose 80%, stock lasts 3 days and delivery is 18 days away."
+    },
+    {
+      "id": "S07",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Demand up, stock short, delivery late",
+      "product_id": "F03",
+      "today": {
+        "unit_price": 2400,
+        "unit_cost": 1700,
+        "available_quantity": 22,
+        "last_7d_units_sold": 49,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 900,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 20,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 4,
+      "why": "Sales rose 75%, stock lasts 3 days and delivery is 20 days away."
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "group": "straightforward",
+      "title": "Expiry date, but it will sell out in time",
+      "product_id": "B03",
+      "today": {
+        "unit_price": 250,
+        "unit_cost": 170,
+        "available_quantity": 42,
+        "last_7d_units_sold": 42,
+        "previous_7d_units_sold": 42,
+        "last_7d_page_visits": 800,
+        "days_to_expiry": 11,
+        "expiring_batch_quantity": 42,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "42 units clear in 7 days and expiry is 11 days away."
+    },
+    {
+      "id": "S09",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Steady sales, enough stock",
+      "product_id": "A02",
+      "today": {
+        "unit_price": 8000,
+        "unit_cost": 5700,
+        "available_quantity": 64,
+        "last_7d_units_sold": 30,
+        "previous_7d_units_sold": 29,
+        "last_7d_page_visits": 860,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "Sales, traffic and stock are all steady, so nothing needs fixing."
+    },
+    {
+      "id": "S10",
+      "split": "test",
+      "group": "straightforward",
+      "title": "Steady sales, delivery confirmed",
+      "product_id": "F04",
+      "today": {
+        "unit_price": 1200,
+        "unit_cost": 800,
+        "available_quantity": 66,
+        "last_7d_units_sold": 20,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 470,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 6,
+        "replenishment_status": "confirmed"
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "Stock lasts 23 days and a confirmed delivery arrives in 6."
+    },
+    {
+      "id": "S11",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "title": "The usual 8% discount breaks the margin limit",
+      "product_id": "B01",
+      "today": {
+        "unit_price": 200,
+        "unit_cost": 150,
+        "available_quantity": 190,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 700,
+        "days_to_expiry": 12,
+        "expiring_batch_quantity": 190,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            6.2
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "A discount is right, but 8% leaves an 18.5% margin. At most 6.2% keeps 20%."
+    },
+    {
+      "id": "S12",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "title": "Very little room to discount",
+      "product_id": "B02",
+      "today": {
+        "unit_price": 170,
+        "unit_cost": 130,
+        "available_quantity": 145,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 560,
+        "days_to_expiry": 10,
+        "expiring_batch_quantity": 145,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            4.4
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "The margin starts at 23.5%, so only up to 4.4% is allowed."
+    },
+    {
+      "id": "S13",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "title": "No room to discount at all",
+      "product_id": "B04",
+      "today": {
+        "unit_price": 780,
+        "unit_cost": 640,
+        "available_quantity": 145,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 490,
+        "days_to_expiry": 13,
+        "expiring_batch_quantity": 145,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B04",
+          "days_ago": 45,
+          "source": "note",
+          "situation": {
+            "unit_price": 800,
+            "unit_cost": 655,
+            "available_quantity": 140,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 480,
+            "days_to_expiry": 13,
+            "expiring_batch_quantity": 140,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "reason": "The margin is already under our minimum, so we cannot discount. Keep the price and review the leftover stock."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "The margin is already 17.9%, so any discount breaks the 20% limit."
+    },
+    {
+      "id": "S14",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "title": "A past price rise is above today's limit",
+      "product_id": "F01",
+      "today": {
+        "unit_price": 1800,
+        "unit_cost": 1200,
+        "available_quantity": 27,
+        "last_7d_units_sold": 68,
+        "previous_7d_units_sold": 30,
+        "last_7d_page_visits": 1350,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 20,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [
+        {
+          "product_id": "F01",
+          "days_ago": 50,
+          "source": "note",
+          "situation": {
+            "unit_price": 1800,
+            "unit_cost": 1200,
+            "available_quantity": 27,
+            "last_7d_units_sold": 66,
+            "previous_7d_units_sold": 30,
+            "last_7d_page_visits": 1340,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": 20,
+            "replenishment_status": "delayed"
+          },
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 8,
+            "duration_days": 7
+          },
+          "reason": "Demand doubled and the delivery is three weeks late."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "A price rise is right, but the closest case used 8% and today's limit is 5%."
+    },
+    {
+      "id": "S15",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "title": "A past ad budget is too big for a cheap product",
+      "product_id": "B02",
+      "today": {
+        "unit_price": 180,
+        "unit_cost": 120,
+        "available_quantity": 90,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 170,
+        "days_to_expiry": 180,
+        "expiring_batch_quantity": 90,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B04",
+          "days_ago": 40,
+          "source": "note",
+          "situation": {
+            "unit_price": 900,
+            "unit_cost": 620,
+            "available_quantity": 95,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 175,
+            "days_to_expiry": 190,
+            "expiring_batch_quantity": 95,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 2000,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "reason": "Few visitors, but those who come do buy. There is plenty of stock.",
+          "outcome": {
+            "units_sold": 26,
+            "page_visits": 330,
+            "text": "26 units sold from 330 visits during the campaign."
+          }
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            100,
+            840
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 3,
+      "why": "A week of sales earns INR 840 gross profit. The past INR 2000 budget was for a product earning far more per unit."
+    },
+    {
+      "id": "S16",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "title": "The usual 7-day discount outlasts the batch",
+      "product_id": "B01",
+      "today": {
+        "unit_price": 200,
+        "unit_cost": 140,
+        "available_quantity": 70,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 690,
+        "days_to_expiry": 4,
+        "expiring_batch_quantity": 70,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            12.5
+          ],
+          "duration_days": [
+            1,
+            4
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "The batch expires in 4 days, so a 7-day discount makes no sense."
+    },
+    {
+      "id": "S17",
+      "split": "dev",
+      "group": "old_numbers_do_not_fit",
+      "title": "Good conversion, but almost no stock to sell",
+      "product_id": "A02",
+      "today": {
+        "unit_price": 8000,
+        "unit_cost": 5700,
+        "available_quantity": 9,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 185,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "A03",
+          "days_ago": 35,
+          "source": "note",
+          "situation": {
+            "unit_price": 4500,
+            "unit_cost": 3400,
+            "available_quantity": 8,
+            "last_7d_units_sold": 19,
+            "previous_7d_units_sold": 19,
+            "last_7d_page_visits": 180,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 3
+          },
+          "reason": "Conversion is good, but we have three days of stock. Do not pay for visitors we cannot serve."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 3,
+      "why": "Stock lasts 3 days, so paid traffic would arrive at an empty listing."
+    },
+    {
+      "id": "S18",
+      "split": "test",
+      "group": "old_numbers_do_not_fit",
+      "title": "A past review gap is above today's limit",
+      "product_id": "A03",
+      "today": {
+        "unit_price": 4500,
+        "unit_cost": 3400,
+        "available_quantity": 44,
+        "last_7d_units_sold": 3,
+        "previous_7d_units_sold": 3,
+        "last_7d_page_visits": 110,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "A03",
+          "days_ago": 60,
+          "source": "note",
+          "situation": {
+            "unit_price": 4500,
+            "unit_cost": 3400,
+            "available_quantity": 44,
+            "last_7d_units_sold": 3,
+            "previous_7d_units_sold": 3,
+            "last_7d_page_visits": 110,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 30
+          },
+          "reason": "Traffic and conversion are both weak. Fix the listing first."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 2,
+      "why": "Leaving it alone is right, but the closest case waited 30 days and today's limit is 14."
+    },
+    {
+      "id": "S19",
+      "split": "dev",
+      "group": "manager_corrections",
+      "title": "Batch already promised to a buyer",
+      "product_id": "B01",
+      "today": {
+        "unit_price": 200,
+        "unit_cost": 140,
+        "available_quantity": 175,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 690,
+        "days_to_expiry": 11,
+        "expiring_batch_quantity": 175,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B01",
+          "days_ago": 1,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 200,
+            "unit_cost": 140,
+            "available_quantity": 179,
+            "last_7d_units_sold": 28,
+            "previous_7d_units_sold": 28,
+            "last_7d_page_visits": 695,
+            "days_to_expiry": 12,
+            "expiring_batch_quantity": 179,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "reason": "A wholesale buyer has agreed to take this whole batch on 2026-11-12. Do not discount it."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "The buyer collects on 12 November, before expiry, so a discount only loses money."
+    },
+    {
+      "id": "S20",
+      "split": "test",
+      "group": "manager_corrections",
+      "title": "Listing is being fixed",
+      "product_id": "A01",
+      "today": {
+        "unit_price": 6500,
+        "unit_cost": 4800,
+        "available_quantity": 95,
+        "last_7d_units_sold": 15,
+        "previous_7d_units_sold": 15,
+        "last_7d_page_visits": 150,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "A01",
+          "days_ago": 2,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 6500,
+            "unit_cost": 4800,
+            "available_quantity": 97,
+            "last_7d_units_sold": 15,
+            "previous_7d_units_sold": 15,
+            "last_7d_page_visits": 148,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "reason": "The listing photos are being replaced until 2026-11-14. Do not pay for traffic before then."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "The manager's reason runs until 14 November and today is 9 November."
+    },
+    {
+      "id": "S21",
+      "split": "test",
+      "group": "manager_corrections",
+      "title": "Price promise still in force",
+      "product_id": "F01",
+      "today": {
+        "unit_price": 1800,
+        "unit_cost": 1200,
+        "available_quantity": 24,
+        "last_7d_units_sold": 66,
+        "previous_7d_units_sold": 33,
+        "last_7d_page_visits": 1320,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 19,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [
+        {
+          "product_id": "F03",
+          "days_ago": 3,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 2400,
+            "unit_cost": 1700,
+            "available_quantity": 26,
+            "last_7d_units_sold": 63,
+            "previous_7d_units_sold": 32,
+            "last_7d_page_visits": 1290,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": 21,
+            "replenishment_status": "delayed"
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "reason": "We promised customers no price rises on any fan until 2026-11-30."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "The promise covers all of November, so a price rise would break it."
+    },
+    {
+      "id": "S22",
+      "split": "dev",
+      "group": "manager_corrections",
+      "title": "An old buyer promise that no longer applies",
+      "product_id": "B03",
+      "today": {
+        "unit_price": 250,
+        "unit_cost": 170,
+        "available_quantity": 120,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 480,
+        "days_to_expiry": 10,
+        "expiring_batch_quantity": 120,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B03",
+          "days_ago": 30,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 250,
+            "unit_cost": 170,
+            "available_quantity": 120,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 485,
+            "days_to_expiry": 10,
+            "expiring_batch_quantity": 120,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "reason": "A wholesale buyer collects this whole batch on 2026-10-15. Do not discount it."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            2,
+            15
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "That buyer collected a different batch on 15 October. Nobody has promised to take this one."
+    },
+    {
+      "id": "S23",
+      "split": "test",
+      "group": "manager_corrections",
+      "title": "An old site freeze that has ended",
+      "product_id": "A02",
+      "today": {
+        "unit_price": 8000,
+        "unit_cost": 5700,
+        "available_quantity": 80,
+        "last_7d_units_sold": 20,
+        "previous_7d_units_sold": 20,
+        "last_7d_page_visits": 175,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "A02",
+          "days_ago": 38,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 8000,
+            "unit_cost": 5700,
+            "available_quantity": 80,
+            "last_7d_units_sold": 20,
+            "previous_7d_units_sold": 20,
+            "last_7d_page_visits": 176,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "reason": "No campaigns during the site migration, which ends on 2026-10-10."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            500,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "The freeze ended on 10 October, so the normal reason to advertise applies again."
+    },
+    {
+      "id": "S24",
+      "split": "test",
+      "group": "manager_corrections",
+      "title": "Manager set a lower ceiling for the month",
+      "product_id": "B02",
+      "today": {
+        "unit_price": 180,
+        "unit_cost": 120,
+        "available_quantity": 150,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": 560,
+        "days_to_expiry": 11,
+        "expiring_batch_quantity": 150,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B01",
+          "days_ago": 4,
+          "source": "manager_correction",
+          "situation": {
+            "unit_price": 200,
+            "unit_cost": 140,
+            "available_quantity": 150,
+            "last_7d_units_sold": 24,
+            "previous_7d_units_sold": 24,
+            "last_7d_page_visits": 600,
+            "days_to_expiry": 11,
+            "expiring_batch_quantity": 150,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 4,
+            "duration_days": 3
+          },
+          "reason": "Keep every battery discount at 5% or less until 2026-11-30. Bigger cuts started a price war last year."
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "discount",
+          "discount_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 5,
+      "why": "The 5% ceiling covers November and is stricter than the 15% policy limit."
+    },
+    {
+      "id": "S25",
+      "split": "test",
+      "group": "past_results_disagree",
+      "title": "Discounts did nothing, an ad worked",
+      "product_id": "B04",
+      "today": {
+        "unit_price": 900,
+        "unit_cost": 620,
+        "available_quantity": 200,
+        "last_7d_units_sold": 14,
+        "previous_7d_units_sold": 14,
+        "last_7d_page_visits": 300,
+        "days_to_expiry": 13,
+        "expiring_batch_quantity": 200,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B04",
+          "days_ago": 30,
+          "source": "note",
+          "situation": {
+            "unit_price": 900,
+            "unit_cost": 620,
+            "available_quantity": 200,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 300,
+            "days_to_expiry": 13,
+            "expiring_batch_quantity": 200,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 8,
+            "duration_days": 7
+          },
+          "reason": "The batch will not clear in time.",
+          "outcome": {
+            "units_sold": 14,
+            "page_visits": 305,
+            "text": "14 units sold from 305 visits, the same as the week before. The discount made no visible difference."
+          }
+        },
+        {
+          "product_id": "B04",
+          "days_ago": 55,
+          "source": "note",
+          "situation": {
+            "unit_price": 900,
+            "unit_cost": 620,
+            "available_quantity": 195,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 295,
+            "days_to_expiry": 13,
+            "expiring_batch_quantity": 195,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "discount",
+          "parameters": {
+            "discount_pct": 10,
+            "duration_days": 7
+          },
+          "reason": "The batch will not clear in time.",
+          "outcome": {
+            "units_sold": 13,
+            "page_visits": 290,
+            "text": "13 units sold from 290 visits. No improvement despite the bigger discount."
+          }
+        },
+        {
+          "product_id": "B04",
+          "days_ago": 44,
+          "source": "note",
+          "situation": {
+            "unit_price": 900,
+            "unit_cost": 620,
+            "available_quantity": 198,
+            "last_7d_units_sold": 14,
+            "previous_7d_units_sold": 14,
+            "last_7d_page_visits": 300,
+            "days_to_expiry": 13,
+            "expiring_batch_quantity": 198,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "reason": "Too few people see this product. Try traffic instead of a price cut.",
+          "outcome": {
+            "units_sold": 37,
+            "page_visits": 780,
+            "text": "37 units sold from 780 visits, up from 14 the week before."
+          }
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "advertise",
+          "budget_inr": [
+            300,
+            3000
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 6,
+      "why": "Two discounts left sales flat at 14 a week. The ad was followed by 37. This is weak evidence, but it all points one way."
+    },
+    {
+      "id": "S26",
+      "split": "dev",
+      "group": "past_results_disagree",
+      "title": "Ads brought visitors who did not buy",
+      "product_id": "A01",
+      "today": {
+        "unit_price": 6500,
+        "unit_cost": 4800,
+        "available_quantity": 70,
+        "last_7d_units_sold": 13,
+        "previous_7d_units_sold": 13,
+        "last_7d_page_visits": 140,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "A01",
+          "days_ago": 21,
+          "source": "note",
+          "situation": {
+            "unit_price": 6500,
+            "unit_cost": 4800,
+            "available_quantity": 70,
+            "last_7d_units_sold": 13,
+            "previous_7d_units_sold": 13,
+            "last_7d_page_visits": 140,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 1500,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "reason": "Low traffic but good conversion.",
+          "outcome": {
+            "units_sold": 13,
+            "page_visits": 310,
+            "text": "310 visits but only 13 units sold, the same as before. The campaign cost was not recovered."
+          }
+        },
+        {
+          "product_id": "A01",
+          "days_ago": 42,
+          "source": "note",
+          "situation": {
+            "unit_price": 6500,
+            "unit_cost": 4800,
+            "available_quantity": 71,
+            "last_7d_units_sold": 13,
+            "previous_7d_units_sold": 13,
+            "last_7d_page_visits": 141,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "advertise",
+          "parameters": {
+            "budget_inr": 2000,
+            "duration_days": 7,
+            "channel": "sponsored_listing"
+          },
+          "reason": "Low traffic but good conversion.",
+          "outcome": {
+            "units_sold": 12,
+            "page_visits": 330,
+            "text": "330 visits and 12 units sold. The extra visitors did not buy."
+          }
+        },
+        {
+          "product_id": "A01",
+          "days_ago": 28,
+          "source": "note",
+          "situation": {
+            "unit_price": 6500,
+            "unit_cost": 4800,
+            "available_quantity": 72,
+            "last_7d_units_sold": 13,
+            "previous_7d_units_sold": 13,
+            "last_7d_page_visits": 142,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 7
+          },
+          "reason": "The last campaign did not pay for itself. Leave it alone.",
+          "outcome": {
+            "units_sold": 14,
+            "page_visits": 145,
+            "text": "14 units sold from 145 visits with no spending."
+          }
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 6,
+      "why": "Two campaigns doubled visits and sold nothing extra."
+    },
+    {
+      "id": "S27",
+      "split": "test",
+      "group": "past_results_disagree",
+      "title": "A price rise drove customers away",
+      "product_id": "F02",
+      "today": {
+        "unit_price": 2200,
+        "unit_cost": 1500,
+        "available_quantity": 30,
+        "last_7d_units_sold": 60,
+        "previous_7d_units_sold": 32,
+        "last_7d_page_visits": 1150,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": 16,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [
+        {
+          "product_id": "F02",
+          "days_ago": 24,
+          "source": "note",
+          "situation": {
+            "unit_price": 2200,
+            "unit_cost": 1500,
+            "available_quantity": 30,
+            "last_7d_units_sold": 60,
+            "previous_7d_units_sold": 32,
+            "last_7d_page_visits": 1150,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": 16,
+            "replenishment_status": "delayed"
+          },
+          "action": "increase_price",
+          "parameters": {
+            "increase_pct": 4,
+            "duration_days": 7
+          },
+          "reason": "Demand is up and delivery is late.",
+          "outcome": {
+            "units_sold": 5,
+            "page_visits": 1100,
+            "text": "Only 5 units sold from 1100 visits and 25 were left. Customers complained about the price."
+          }
+        },
+        {
+          "product_id": "F02",
+          "days_ago": 48,
+          "source": "note",
+          "situation": {
+            "unit_price": 2200,
+            "unit_cost": 1500,
+            "available_quantity": 31,
+            "last_7d_units_sold": 60,
+            "previous_7d_units_sold": 32,
+            "last_7d_page_visits": 1140,
+            "days_to_expiry": null,
+            "expiring_batch_quantity": null,
+            "days_to_replenishment": 16,
+            "replenishment_status": "delayed"
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 4
+          },
+          "reason": "Let the remaining stock sell at the normal price.",
+          "outcome": {
+            "units_sold": 31,
+            "page_visits": 1120,
+            "text": "All 31 units sold at the normal price within four days."
+          }
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 6,
+      "why": "After the price rise sales collapsed and stock was left over. At the normal price everything sold."
+    },
+    {
+      "id": "S28",
+      "split": "test",
+      "group": "past_results_disagree",
+      "title": "Only two units would be left over",
+      "product_id": "B01",
+      "today": {
+        "unit_price": 200,
+        "unit_cost": 140,
+        "available_quantity": 58,
+        "last_7d_units_sold": 28,
+        "previous_7d_units_sold": 28,
+        "last_7d_page_visits": 700,
+        "days_to_expiry": 14,
+        "expiring_batch_quantity": 58,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [
+        {
+          "product_id": "B03",
+          "days_ago": 33,
+          "source": "note",
+          "situation": {
+            "unit_price": 250,
+            "unit_cost": 170,
+            "available_quantity": 59,
+            "last_7d_units_sold": 28,
+            "previous_7d_units_sold": 28,
+            "last_7d_page_visits": 690,
+            "days_to_expiry": 14,
+            "expiring_batch_quantity": 59,
+            "days_to_replenishment": null,
+            "replenishment_status": null
+          },
+          "action": "keep_unchanged",
+          "parameters": {
+            "review_after_days": 5
+          },
+          "reason": "Only about three units would be left at expiry. A discount on the whole batch would cost more than that.",
+          "outcome": {
+            "units_sold": 29,
+            "page_visits": 700,
+            "text": "29 units sold in the first week with no discount."
+          }
+        }
+      ],
+      "acceptable": [
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 1,
+      "why": "56 of 58 units sell anyway. An 8% discount on 56 units costs INR 896, while two wasted units cost INR 280."
+    },
+    {
+      "id": "S29",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "title": "No traffic data and no sales",
+      "product_id": "A04",
+      "today": {
+        "unit_price": 10000,
+        "unit_cost": 7600,
+        "available_quantity": 55,
+        "last_7d_units_sold": 0,
+        "previous_7d_units_sold": 0,
+        "last_7d_page_visits": null,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        }
+      ],
+      "principle": 7,
+      "why": "Traffic was not recorded, so there is no way to tell why it is not selling."
+    },
+    {
+      "id": "S30",
+      "split": "dev",
+      "group": "not_enough_evidence",
+      "title": "No traffic data, steady sales",
+      "product_id": "F03",
+      "today": {
+        "unit_price": 2400,
+        "unit_cost": 1700,
+        "available_quantity": 95,
+        "last_7d_units_sold": 21,
+        "previous_7d_units_sold": 21,
+        "last_7d_page_visits": null,
+        "days_to_expiry": null,
+        "expiring_batch_quantity": null,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 7,
+      "why": "Traffic was not recorded and nothing comparable was found. Sales are steady, so leaving it alone is also reasonable."
+    },
+    {
+      "id": "S31",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "title": "Nothing similar on record",
+      "product_id": "B04",
+      "today": {
+        "unit_price": 900,
+        "unit_cost": 620,
+        "available_quantity": 280,
+        "last_7d_units_sold": 9,
+        "previous_7d_units_sold": 8,
+        "last_7d_page_visits": 520,
+        "days_to_expiry": 230,
+        "expiring_batch_quantity": 280,
+        "days_to_replenishment": null,
+        "replenishment_status": null
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "keep_unchanged",
+          "review_after_days": [
+            1,
+            14
+          ]
+        }
+      ],
+      "principle": 7,
+      "why": "No past battery decision is comparable. Saying so, or leaving it alone, are both reasonable."
+    },
+    {
+      "id": "S32",
+      "split": "test",
+      "group": "not_enough_evidence",
+      "title": "A battery shortage with no battery precedent",
+      "product_id": "B02",
+      "today": {
+        "unit_price": 180,
+        "unit_cost": 120,
+        "available_quantity": 32,
+        "last_7d_units_sold": 70,
+        "previous_7d_units_sold": 35,
+        "last_7d_page_visits": 1300,
+        "days_to_expiry": 200,
+        "expiring_batch_quantity": 32,
+        "days_to_replenishment": 20,
+        "replenishment_status": "delayed"
+      },
+      "extra_history": [],
+      "acceptable": [
+        {
+          "action": "insufficient_evidence"
+        },
+        {
+          "action": "increase_price",
+          "increase_pct": [
+            1,
+            5
+          ],
+          "duration_days": [
+            1,
+            7
+          ]
+        }
+      ],
+      "principle": 7,
+      "why": "The only past shortages were fans. Saying so is right, and a small price rise is also defensible."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Generate the small, entirely fictional retailer dataset. Standard library only."""
+"""Generate the small, entirely fictional retail dataset."""
 
 import argparse
 import csv
@@ -6,8 +6,7 @@ import json
 import random
 from datetime import date, timedelta
 
-
-from retail_agent.common import ROOT
+from retail_agent.common import ROOT, write_json
 
 OUTPUT = ROOT / "data"
 AS_OF = date(2026, 11, 9)
@@ -317,12 +316,6 @@ def validate(data, expected):
         {"product_id": "B02", "units_sold": 35},
     ]
     assert expected["metrics_by_product"]["A04"]["conversion_pct"] is None
-
-
-def write_json(path, value):
-    path.write_text(
-        json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
 
 
 def main():

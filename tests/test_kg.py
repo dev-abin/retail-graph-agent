@@ -12,6 +12,7 @@ from pathlib import Path
 import networkx as nx
 
 from retail_agent.common import ROOT
+from retail_agent.fixtures.generate import build_data, expected_results
 from retail_agent.graph.build import build_graph
 from retail_agent.graph.storage import load_graph, save_graph
 from retail_agent.graph.query import GraphQueries, verify_results
@@ -48,6 +49,19 @@ class KnowledgeGraphTests(unittest.TestCase):
         for source, target, edge in self.graph.edges(data=True):
             self.assertIn(target, self.graph)
             self.assertEqual(edge["provenance"], self.graph.nodes[source]["provenance"])
+
+    def test_generator_reproduces_the_committed_data(self):
+        data = build_data()
+        for table, rows in data.items():
+            with (ROOT / "data" / f"{table}.csv").open(
+                encoding="utf-8", newline=""
+            ) as handle:
+                committed = list(csv.DictReader(handle))
+            generated = [
+                {k: "" if v is None else str(v) for k, v in row.items()} for row in rows
+            ]
+            self.assertEqual(generated, committed, table)
+        self.assertEqual(expected_results(data), self.expected)
 
     def test_rebuild_is_idempotent(self):
         self.assertTrue(nx.utils.graphs_equal(build_graph(), self.graph))

@@ -1,1 +1,1 @@
-"""Synthetic retailer graph package."""
+"""Synthetic retail graph package."""
