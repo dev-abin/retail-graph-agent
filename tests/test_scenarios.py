@@ -1,4 +1,4 @@
-"""The decision scenarios must be answerable and their review page up to date."""
+"""The decision scenarios must be answerable, and scoring must check every amount."""
 
 import unittest
 
@@ -9,20 +9,14 @@ from retail_agent.policy import load_rules
 
 
 class ScenarioTests(unittest.TestCase):
-    def test_answers_are_possible_and_review_page_is_current(self):
+    def test_answers_are_possible(self):
         document, rules = scenarios.load_scenarios(), load_rules()
         seed = add_episodes(build_graph(), scenarios.seed_records())
-        prepared = {}
         for scenario in document["scenarios"]:
             with self.subTest(scenario=scenario["id"]):
                 context, retrieval = scenarios.prepare(seed, scenario)
-                prepared[scenario["id"]] = context, retrieval
                 problems = scenarios.check(scenario, context, retrieval, rules)
                 self.assertEqual(problems, [])
-        self.assertEqual(
-            scenarios.review_page(document, prepared),
-            scenarios.REVIEW_PAGE.read_text(encoding="utf-8"),
-        )
 
     def test_scoring_checks_action_and_every_amount(self):
         scenario = {

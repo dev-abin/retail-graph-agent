@@ -110,8 +110,29 @@ The agent and three simpler approaches answered 22 scenarios held back from deve
 | Copy the most similar past decision | 14 |
 | Same LLM without past decisions | 13 |
 
-This is a small test, so read the scores as a rough guide.
-[Full results](evaluation/RESULTS.md) · [All scenarios](evaluation/SCENARIOS.md)
+An answer is correct if the action is right and its amounts are in an accepted range. The
+accepted answers were set before any model ran.
+
+- **Memory helps:** the agent was right on 6 scenarios that the same LLM without past
+  decisions got wrong, and never the other way round (p = 0.03).
+- **The lead over the rule table could be chance:** they disagreed on only 5 scenarios, and
+  the agent was right on 4 (p = 0.38).
+- **The first version scored only 12.** A check that was too strict failed 6 reviews
+  outright, and the LLM did its own arithmetic. Now code calculates the limits.
+- **The test is not fully independent.** The scenarios and the fixes have the same author.
+  The held-back set was also run twice after the fixes, scoring 20 and then 19 after one
+  more fix.
+
+**Where it still fails:** it followed a correction whose reason had expired, and twice
+repeated an action that had failed before. Explanations are not scored, and some get a date
+wrong.
+
+The [scenarios](evaluation/scenarios.json) and [raw answers](evaluation/results/) are in the
+repo. To run the comparison again, which takes about 8 minutes on a laptop GPU:
+
+```powershell
+python -m retail_agent.evaluation.compare --label my_run
+```
 
 ## Project layout
 

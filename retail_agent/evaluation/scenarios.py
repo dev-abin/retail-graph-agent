@@ -1,4 +1,4 @@
-"""Load the decision scenarios, check they are usable and write the readable page.
+"""Load the decision scenarios and check they are usable.
 
 Runs the real retrieval and validation code but never calls a model:
 python -m retail_agent.evaluation.scenarios
@@ -13,15 +13,9 @@ from retail_agent.common import ROOT, digest, require
 from retail_agent.graph.build import build_graph
 from retail_agent.memory.build import add_episodes
 from retail_agent.memory.retrieval import current_situation, retrieve
-from retail_agent.policy import (
-    UNITS,
-    describe_action,
-    load_rules,
-    validate_recommendation,
-)
+from retail_agent.policy import load_rules, validate_recommendation
 
 SCENARIOS = ROOT / "evaluation" / "scenarios.json"
-REVIEW_PAGE = ROOT / "evaluation" / "SCENARIOS.md"
 
 
 def load_scenarios():
@@ -217,108 +211,22 @@ def check(scenario, context, retrieval, rules):
     return problems
 
 
-def describe(facts):
-    margin = 100 * (facts["unit_price"] - facts["unit_cost"]) / facts["unit_price"]
-    visits = facts["last_7d_page_visits"]
-    sold = facts["last_7d_units_sold"]
-    parts = [
-        f"INR {facts['unit_price']} ({margin:.1f}% margin)",
-        f"{facts['available_quantity']} in stock",
-        f"{sold} sold last week, {facts['previous_7d_units_sold']} the week before",
-        "visits not recorded"
-        if visits is None
-        else f"{visits} visits ({100 * sold / visits:.1f}% buy)",
-    ]
-    if facts["days_to_expiry"] is not None:
-        parts.append(f"expires in {facts['days_to_expiry']} days")
-    if facts["days_to_replenishment"] is not None:
-        parts.append(
-            f"{facts['replenishment_status']} delivery in {facts['days_to_replenishment']} days"
-        )
-    return "; ".join(parts)
-
-
-def describe_option(option):
-    words = []
-    for name, (low, high) in ((k, v) for k, v in option.items() if k != "action"):
-        if name == "review_after_days":
-            words.append(f"review within {high} days")
-        elif name == "duration_days":
-            words.append(f"for up to {high} days")
-        else:
-            words.append(UNITS[name].replace("{:g}", f"{low:g} to {high:g}"))
-    name = option["action"].replace("_", " ")
-    return f"**{name}**" + (f", {', '.join(words)}" if words else "")
-
-
-def review_page(document, prepared):
-    lines = [
-        "# Decision scenarios",
-        "",
-        "32 made-up situations used to compare the agent with simpler approaches",
-        "([results](RESULTS.md)). The accepted answers were set before any model ran.",
-        f"Today is {document['as_of_date']} in every scenario.",
-        "",
-        "*dev* scenarios were used to improve the agent; *test* scenarios were held back.",
-        "This page is generated from `scenarios.json` by",
-        "`python -m retail_agent.evaluation.scenarios`.",
-        "",
-        "## The rules behind the answers",
-        "",
-        *(f"{n}. {text}" for n, text in document["principles"].items()),
-    ]
-    group = None
-    for scenario in document["scenarios"]:
-        if scenario["group"] != group:
-            group = scenario["group"]
-            lines += ["", f"## {group.replace('_', ' ').capitalize()}"]
-        _, retrieval = prepared[scenario["id"]]
-        lines += [
-            "",
-            f"### {scenario['id']}: {scenario['title']} ({scenario['product_id']}, {scenario['split']})",
-            "",
-            f"- **Today:** {describe(scenario['today'])}",
-        ]
-        extra = {f"E{n}": p for n, p in enumerate(scenario["extra_history"], 16)}
-        for match in retrieval["matches"]:
-            text = f"- **Past decision {match['episode_id']}** ({match['product_id']}, similarity {match['score']:.2f}): {describe_action(match['action'], match['parameters'])}"
-            past = extra.get(match["episode_id"])
-            if past:
-                kind = past["source"].replace("_", " ")
-                text += f'. Added {kind}, {past["days_ago"]} day{"" if past["days_ago"] == 1 else "s"} ago: "{past["reason"]}"'
-                if "outcome" in past:
-                    text += f" Result: {past['outcome']['text']}"
-            lines.append(text)
-        if not retrieval["matches"]:
-            lines.append("- **Past decisions:** nothing comparable found")
-        answer = " or ".join(describe_option(o) for o in scenario["acceptable"])
-        lines += [
-            f"- **Accepted answer:** {answer}",
-            f"- **Why (rule {scenario['principle']}):** {scenario['why']}",
-        ]
-    return "\n".join(lines) + "\n"
-
-
 def main():
     document, rules, seed = (
         load_scenarios(),
         load_rules(),
         add_episodes(build_graph(), seed_records()),
     )
-    prepared, failed = {}, 0
+    failed = 0
     for scenario in document["scenarios"]:
         context, retrieval = prepare(seed, scenario)
-        prepared[scenario["id"]] = context, retrieval
         problems = check(scenario, context, retrieval, rules)
         failed += bool(problems)
         found = [(m["episode_id"], m["action"]) for m in retrieval["matches"]]
         print(scenario["id"], retrieval["features"]["context"], found, *problems)
     if failed:
         raise SystemExit(f"{failed} scenarios have problems")
-    REVIEW_PAGE.write_text(
-        review_page(document, prepared), encoding="utf-8", newline="\n"
-    )
-    print(f"{len(prepared)} scenarios are usable. Saved {REVIEW_PAGE}")
+    print(f"{len(document['scenarios'])} scenarios are usable.")
 
 
 if __name__ == "__main__":
