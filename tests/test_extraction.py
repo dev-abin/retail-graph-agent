@@ -1,12 +1,13 @@
 """Note extraction with canned model replies; no Ollama server is contacted."""
 
 import copy
-import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+from langchain_core.messages import AIMessage
 
 from retail_agent.common import ROOT
 from retail_agent.graph.build import build_graph
@@ -71,11 +72,18 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(call.call_count, 1)
 
     def test_truncated_reply_is_an_error(self):
-        body = json.dumps({**reply(self.good), "done_reason": "length"}).encode()
-        with patch.object(
-            extraction.urllib.request, "urlopen", return_value=io.BytesIO(body)
-        ):
+        cut_off = AIMessage(
+            content="{", response_metadata={"done": True, "done_reason": "length"}
+        )
+        with patch.object(extraction, "ChatOllama") as client:
+            client.return_value.invoke.return_value = cut_off
             with self.assertRaisesRegex(ValueError, "did not finish"):
+                extraction.call_ollama("http://unused", "canned", [], 1)
+
+    def test_connection_failure_is_a_clear_error(self):
+        with patch.object(extraction, "ChatOllama") as client:
+            client.return_value.invoke.side_effect = ConnectionError("no server")
+            with self.assertRaisesRegex(ValueError, "Ollama call failed: no server"):
                 extraction.call_ollama("http://unused", "canned", [], 1)
 
 

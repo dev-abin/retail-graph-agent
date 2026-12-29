@@ -3,11 +3,10 @@
 import argparse
 import json
 import os
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langchain_ollama import ChatOllama
 from pydantic import ValidationError
 
 from retail_agent.common import ROOT, digest, write_json
@@ -47,27 +46,27 @@ def call_ollama(base_url, model, messages, timeout, require_outcome=False):
         # A recorded follow-up requires an object. This constrains presence;
         # the model still extracts every outcome date, measurement and passage.
         schema["properties"]["outcome"] = {"$ref": "#/$defs/Outcome"}
-    payload = {
-        "model": model,
-        "messages": messages,
-        "stream": False,
-        "think": False,
-        "format": schema,
-        "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2200},
-        "keep_alive": "5m",
-    }
-    request = urllib.request.Request(
-        base_url.rstrip("/") + "/api/chat",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+    client = ChatOllama(
+        model=model,
+        base_url=base_url,
+        format=schema,
+        temperature=0,
+        reasoning=False,
+        num_ctx=8192,
+        num_predict=2200,
+        keep_alive="5m",
+        client_kwargs={"timeout": timeout},
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        result = json.load(response)
-    if not result.get("done") or result.get("done_reason") == "length":
+    try:
+        reply = client.invoke(messages)
+    except Exception as error:
+        raise ValueError(f"Ollama call failed: {error}") from error
+    details = reply.response_metadata
+    if not details.get("done") or details.get("done_reason") == "length":
         raise ValueError(
             "Ollama did not finish the extraction; increase the output budget"
         )
-    return result
+    return {**details, "message": {"role": "assistant", "content": reply.content}}
 
 
 def extract_note(path, graph, base_url, model, timeout, cache_dir, force=False):
@@ -204,7 +203,7 @@ def main():
             },
         )
         print(f"Saved {len(records)} episodes to {args.output}", flush=True)
-    except (ValueError, OSError, KeyError, urllib.error.URLError) as error:
+    except (ValueError, OSError, KeyError) as error:
         parser.exit(1, f"Extraction failed: {error}\n")
 
 

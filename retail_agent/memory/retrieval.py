@@ -36,12 +36,12 @@ def situation_features(snapshot):
     )
     scarce = (
         growth is not None
-        and growth >= 25
+        and growth >= t["scarcity_min_sales_growth_pct"]
         and stock_cover is not None
-        and stock_cover <= 7
+        and stock_cover <= t["scarcity_max_stock_days_of_cover"]
         and s["replenishment_status"] == "delayed"
         and arrival is not None
-        and arrival >= 14
+        and arrival >= t["scarcity_min_days_to_replenishment"]
     )
     traffic_known = visits is not None and purchases is not None
     attention = (

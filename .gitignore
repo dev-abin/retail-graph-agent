@@ -8,5 +8,3 @@ __pycache__/
 artifacts/
 *.sqlite
 *.sqlite-*
-
-dev-sandbox/

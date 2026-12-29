@@ -21,6 +21,9 @@ DEFAULT_THRESHOLDS = {
     "healthy_conversion_min_pct": 5,
     "healthy_conversion_min_visits_in_window": 100,
     "healthy_conversion_min_purchases_in_window": 5,
+    "scarcity_min_sales_growth_pct": 25,
+    "scarcity_max_stock_days_of_cover": 7,
+    "scarcity_min_days_to_replenishment": 14,
 }
 
 
