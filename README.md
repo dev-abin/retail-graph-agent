@@ -13,6 +13,7 @@ made-up shop data.
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     A[Sales and stock data] --> C[Knowledge graph]
     B[Past manager decisions] --> C
